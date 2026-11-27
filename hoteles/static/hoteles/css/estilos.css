@@ -8,13 +8,7 @@ body {
     display: flex;
     flex-direction: column;
     background:
-        repeating-linear-gradient(
-            45deg,
-            transparent,
-            transparent 10px,
-            rgba(255, 255, 255, 0.015) 10px,
-            rgba(255, 255, 255, 0.015) 11px
-        ),
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.015) 10px, rgba(255, 255, 255, 0.015) 11px),
         radial-gradient(circle, #241013, #0d090a);
     color: #e0d8d8;
     font-family: Georgia, serif;
@@ -71,7 +65,29 @@ main h2 {
     padding-bottom: 10px;
 }
 
-/* Grid principal intacto */
+a {
+    color: #f1c40f;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #b99b9b;
+    background: #13090b;
+    border-top: 1px solid #8f1727;
+}
+
+.imagen-404 {
+    display: block;
+    width: 180px;
+    height: 180px;
+    margin: 20px auto;
+    border-radius: 50%;
+    object-fit: cover;
+    border: none;
+}
+
+/* Grid principal y tarjetas */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -103,29 +119,7 @@ main h2 {
     color: #c5baba;
 }
 
-a {
-    color: #f1c40f;
-}
-
-footer {
-    padding: 20px;
-    text-align: center;
-    color: #b99b9b;
-    background: #13090b;
-    border-top: 1px solid #8f1727;
-}
-
-.imagen-404 {
-    display: block;
-    width: 180px;
-    height: 180px;
-    margin: 20px auto;
-    border-radius: 50%;
-    object-fit: cover;
-    border: none;
-}
-
-/* Encabezado de hoteles */
+/* Encabezado y tarjetas de hoteles */
 .hotel-heading {
     display: flex;
     justify-content: space-between;
@@ -144,7 +138,6 @@ footer {
     font-style: italic;
 }
 
-/* Tarjetas de hoteles */
 .hotel-card {
     display: flex;
     flex-direction: column;
@@ -215,7 +208,7 @@ footer {
     color: #d4af37;
 }
 
-/* Acciones en tarjeta de hotel: en fila y sin que el texto se salga */
+/* Botones en tarjeta de hotel */
 .hotel-card .hotel-actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -320,6 +313,10 @@ footer {
     box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
 }
 
+.btn-volver {
+    margin: 35px 0 20px;
+}
+
 .empty-hotels {
     padding: 30px;
     text-align: center;
@@ -329,11 +326,7 @@ footer {
     color: #c5baba;
 }
 
-.btn-volver {
-    margin: 35px 0 20px;
-}
-
-/* Formulario de hoteles */
+/* Formularios */
 .form-container {
     max-width: 700px;
     margin: 30px auto;
@@ -413,7 +406,44 @@ footer {
     transform: translateY(-2px);
 }
 
-/* Gestion del edificio */
+/* Botón "Eliminar habitación" junto a Guardar cambios y Cancelar */
+.form-container a[href*="eliminar"],
+.form-container button[name*="eliminar"],
+.form-container .btn-eliminar,
+.form-container .btn-eliminar-habitacion,
+.form-container .btn-desactivar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 22px;
+    margin-top: 15px;
+    margin-right: 10px;
+    color: #f3b2b8;
+    background: linear-gradient(135deg, #470d16, #24070c);
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-container a[href*="eliminar"]:hover,
+.form-container button[name*="eliminar"]:hover,
+.form-container .btn-eliminar:hover,
+.form-container .btn-eliminar-habitacion:hover,
+.form-container .btn-desactivar:hover {
+    color: #ffd6da;
+    background: linear-gradient(135deg, #691421, #380b12);
+    border-color: #f1c40f;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Gestión del edificio y sección lista_habitaciones */
 .gestion-heading {
     display: flex;
     justify-content: space-between;
@@ -434,7 +464,7 @@ footer {
 .gestion-heading .hotel-actions {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 10px;
     margin: 0;
@@ -443,22 +473,25 @@ footer {
 .gestion-heading .hotel-actions a,
 .gestion-heading .hotel-actions button,
 .gestion-heading .btn-crear,
-.gestion-heading .btn-volver {
+.gestion-heading .btn-volver,
+.gestion-heading .btn-gestionar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: auto;
-    min-width: 150px;
-    min-height: 40px;
-    height: auto;
+    width: 145px;
+    height: 44px;
     margin: 0;
-    padding: 8px 16px;
-    line-height: 1.2;
+    padding: 6px 8px;
+    line-height: 1.15;
+    border-radius: 6px;
     font-family: Georgia, serif;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: bold;
-    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
     cursor: pointer;
+    transition: 0.25s;
 }
 
 .edificio {
@@ -572,13 +605,7 @@ footer {
     width: 35px;
     height: 65px;
     border: 2px solid #8b7654;
-    background: linear-gradient(
-        to right,
-        #4b3a36 48%,
-        #a77b36 49%,
-        #a77b36 51%,
-        #4b3a36 52%
-    );
+    background: linear-gradient(to right, #4b3a36 48%, #a77b36 49%, #a77b36 51%, #4b3a36 52%);
 }
 
 .ascensor span {
@@ -628,51 +655,7 @@ footer {
     color: #d4af37;
 }
 
-@media (max-width: 650px) {
-    .hotel-card .hotel-actions {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .gestion-heading {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .edificio {
-        padding: 15px;
-    }
-
-    .ascensor {
-        position: static;
-        transform: none;
-        flex-direction: row;
-        width: 100%;
-        height: 55px;
-        margin-top: 15px;
-    }
-
-    .ascensor-puertas {
-        width: 45px;
-        height: 35px;
-    }
-
-    .ascensor span {
-        writing-mode: horizontal-tb;
-    }
-
-    .piso {
-        gap: 8px;
-        padding: 8px;
-    }
-
-    .habitacion {
-        width: 40px;
-        height: 40px;
-    }
-}
-
+/* Error 404 */
 .error-container {
     text-align: center;
     padding: 36px 28px;
@@ -721,4 +704,155 @@ footer {
     border-color: #f1c40f;
     box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
     transform: translateY(-2px);
+}
+
+/* Fila de botones en eliminar habitación */
+.form-container .hotel-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.form-container .hotel-actions button.btn-desactivar,
+.form-container .hotel-actions button.btn-confirmar-eliminar,
+.form-container .hotel-actions button.btn-confirmar-eliminar-habitacion,
+.form-container .hotel-actions a.btn-volver {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-width: 150px;
+    min-height: 44px;
+    height: auto;
+    margin: 0;
+    padding: 10px 18px;
+    line-height: 1.2;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.form-container .hotel-actions button.btn-desactivar,
+.form-container .hotel-actions button.btn-confirmar-eliminar,
+.form-container .hotel-actions button.btn-confirmar-eliminar-habitacion {
+    color: #ffe2e5;
+    background: linear-gradient(135deg, #6e1220, #33080f);
+    border: 1px solid #d4af37;
+}
+
+.form-container .hotel-actions button.btn-desactivar:hover,
+.form-container .hotel-actions button.btn-confirmar-eliminar:hover,
+.form-container .hotel-actions button.btn-confirmar-eliminar-habitacion:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #94192c, #4d0c16);
+    border-color: #f1c40f;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.28);
+    transform: translateY(-2px);
+}
+
+.form-container .hotel-actions a.btn-volver {
+    color: #f1c40f;
+    background: linear-gradient(135deg, #50101a, #25090e);
+    border: 1px solid #d4af37;
+}
+
+.form-container .hotel-actions a.btn-volver:hover {
+    color: #fff3c4;
+    background: #751b29;
+    border-color: #f1c40f;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+    .hotel-card .hotel-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .gestion-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .gestion-heading .hotel-actions {
+        flex-wrap: wrap;
+    }
+
+    .edificio {
+        padding: 15px;
+    }
+
+    .ascensor {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        width: 100%;
+        height: 55px;
+        margin-top: 15px;
+    }
+
+    .ascensor-puertas {
+        width: 45px;
+        height: 35px;
+    }
+
+    .ascensor span {
+        writing-mode: horizontal-tb;
+    }
+
+    .piso {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .habitacion {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Alinear Guardar cambios, Eliminar habitación y Cancelar a la misma altura */
+.form-container button[type="submit"],
+.form-container a[href*="eliminar"],
+.form-container button[name*="eliminar"],
+.form-container .btn-eliminar,
+.form-container .btn-eliminar-habitacion,
+.form-container .btn-desactivar,
+.form-container a.btn-volver,
+.form-container a.btn-home,
+.form-container button.btn-home {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    vertical-align: middle;
+    height: 44px;
+    padding: 0 20px;
+    margin: 0 10px 0 0;
+    line-height: 1.2;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.form-container button[type="submit"]:last-child,
+.form-container a[href*="eliminar"]:last-child,
+.form-container a.btn-volver:last-child,
+.form-container a.btn-home:last-child {
+    margin-right: 0;
 }

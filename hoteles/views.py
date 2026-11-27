@@ -89,7 +89,7 @@ def cambiar_estado_hotel(request, pk):
 def gestion_hotel(request, pk):
     hotel = get_object_or_404(Hotel, pk=pk)
 
-    habitaciones = hotel.habitaciones.all().order_by('piso', 'numero')
+    habitaciones = hotel.habitaciones.all().order_by('-piso', 'numero')
 
     pisos = {}
     for habitacion in habitaciones:
