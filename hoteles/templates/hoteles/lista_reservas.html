@@ -1,0 +1,71 @@
+
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Gestión de Reservas | LaManchaland Hotel{% endblock %}
+
+{% block content %}
+
+<div class="hotel-heading">
+    <div>
+        <h2>Gestión de Reservas</h2>
+        <p>¡Oh, nobles viajeros! ¡Consultad las reservas de nuestro magnífico establecimiento y organizad las próximas estadías!</p>
+    </div>
+
+    <a href="{% url 'crear_reserva' %}" class="btn-crear">
+        Crear reserva
+    </a>
+</div>
+
+{% if reservas %}
+<div class="hotel-card">
+    <div class="hotel-info">
+        <table>
+            <thead>
+                <tr>
+                    <th>N.º Reserva</th>
+                    <th>Huésped</th>
+                    <th>Hotel</th>
+                    <th>Habitación</th>
+                    <th>Entrada</th>
+                    <th>Salida</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for reserva in reservas %}
+                <tr>
+                    <td>{{ reserva.id }}</td>
+                    <td>{{ reserva.huesped.nombre }} {{ reserva.huesped.apellido }}</td>
+                    <td>{{ reserva.habitacion.hotel.nombre }}</td>
+                    <td>{{ reserva.habitacion.numero }}</td>
+                    <td>{{ reserva.fecha_inicio }}</td>
+                    <td>{{ reserva.fecha_fin }}</td>
+                    <td>{{ reserva.get_estado_display }}</td>
+                    <td>${{ reserva.total_pago|default:"Pendiente" }}</td>
+                    <td>
+                        <div class="hotel-actions">
+                            <a href="{% url 'editar_reserva' reserva.pk %}" class="btn-editar">
+                                Editar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% else %}
+<div class="empty-hotels">
+    <h3>¡Aún no hay reservas registradas!</h3>
+    <p>¡Esperamos la llegada de nuestros próximos viajeros!</p>
+</div>
+{% endif %}
+
+<a href="{% url 'home' %}" class="btn-volver">Volver al inicio</a>
+
+{% endblock %}

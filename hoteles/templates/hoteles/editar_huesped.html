@@ -1,0 +1,30 @@
+
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Editar Huésped | LaManchaland Hotel{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Editar huésped</h2>
+
+    <p>¡Un noble viajero requiere actualizar los registros de su estancia! ¡Corregid sus datos para mantener nuestro archivo impecable!</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="form-buttons">
+            <button type="submit" class="btn-crear">
+                Guardar cambios
+            </button>
+
+            <a href="{% url 'lista_huespedes' %}" class="btn-volver">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

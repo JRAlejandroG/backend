@@ -1,3 +1,4 @@
+```django
 {% extends 'hoteles/base.html' %}
 
 {% block title %}Iniciar sesión | LaManchaland{% endblock %}
@@ -6,8 +7,9 @@
 
 <div class="row">
     <div class="col">
-        <form actions="" method="post" class="form-login">
+        <form action="" method="post" class="form-login">
             {% csrf_token %}
+
             <h2>Iniciar sesión</h2>
 
             <div class="form-group">
@@ -22,14 +24,16 @@
 
             {% if form.errors %}
                 <div class="form-errors">
-                    {% for field in form %}
-                        {% for error in field.errors %}
-                            <p>{{ error }}</p>
-                        {% endfor %}
-                    {% endfor %}
+                    <p>Usuario o contraseña incorrectos.</p>
                 </div>
             {% endif %}
-            
-            <button type="submit" class="btn-login">Iniciar sesión</button>
+
+            <button type="submit" class="btn-login">
+                Iniciar sesión
+            </button>
+        </form>
+    </div>
+</div>
 
 {% endblock %}
+```

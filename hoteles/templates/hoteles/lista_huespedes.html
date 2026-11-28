@@ -1,0 +1,68 @@
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Gestión de Huéspedes | LaManchaland Hotel{% endblock %}
+
+{% block content %}
+
+<div class="hotel-heading">
+    <div>
+        <h2>Gestión de Huéspedes</h2>
+        <p>¡Oh, nobles viajeros! ¡Registrad a cada nuevo huésped, otorgadles sus gloriosos pases de entrada y conservad el registro de sus aventuras y estancias en nuestro magnífico parque! ¡Que ninguna hazaña ni visitante caiga en el olvido!</p>
+    </div>
+
+    <a href="{% url 'crear_huesped' %}" class="btn-crear">
+        Registrar huésped
+    </a>
+</div>
+
+{% if huespedes %}
+<div class="hotel-card">
+    <div class="hotel-info">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Documento</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for huesped in huespedes %}
+                <tr>
+                    <td>{{ huesped.nombre }}</td>
+                    <td>{{ huesped.apellido }}</td>
+                    <td>{{ huesped.documento_identidad }}</td>
+                    <td>{{ huesped.email }}</td>
+                    <td>{{ huesped.telefono }}</td>
+                    <td>
+                        <div class="hotel-actions">
+                            <a href="{% url 'editar_huesped' huesped.pk %}" class="btn-editar">
+                                Editar
+                            </a>
+
+                            <a href="{% url 'eliminar_huesped' huesped.pk %}" class="btn-desactivar">
+                                Eliminar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% else %}
+<div class="empty-hotels">
+    <h3>¡Aún no hay viajeros registrados!</h3>
+    <p>¡El registro aguarda la llegada de sus primeros nobles visitantes!</p>
+</div>
+{% endif %}
+
+<a href="{% url 'home' %}" class="btn-volver">Volver al inicio</a>
+
+{% endblock %}

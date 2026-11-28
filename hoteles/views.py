@@ -3,6 +3,9 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 from rest_framework import viewsets
+from django.contrib import messages
+from django.contrib.auth import login
+from .forms import RegistroForm, ReservaForm
 
 from .models import Hotel, Habitacion, Huesped, Reserva
 
@@ -154,4 +157,85 @@ class HabitacionDeleteView(DeleteView):
     def get_success_url(self):
         return reverse('gestion_hotel', kwargs={
             'pk': self.object.hotel.pk
-        })
+        })  
+
+def registro(request):
+    if request.method == 'POST':
+        form = RegistroForm(request.POST)
+
+        if form.is_valid():
+            usuario = form.save()
+            login(request, usuario)
+            messages.success(request, 'Cuenta creada correctamente.')
+            return redirect('home')
+    else:
+        form = RegistroForm()
+
+    return render(request, 'registration/registro.html', {
+    'form': form
+})
+
+
+class HuespedListView(ListView):
+    model = Huesped
+    template_name = 'hoteles/lista_huespedes.html'
+    context_object_name = 'huespedes'
+    queryset = Huesped.objects.all().order_by('-created_at')
+
+
+class HuespedCreateView(CreateView):
+    model = Huesped
+    template_name = 'hoteles/crear_huesped.html'
+    fields = ['nombre', 'apellido', 'documento_identidad', 'email', 'telefono']
+    success_url = '/hoteles/huespedes/gestion/'
+
+
+class HuespedUpdateView(UpdateView):
+    model = Huesped
+    template_name = 'hoteles/editar_huesped.html'
+    fields = ['nombre', 'apellido', 'documento_identidad', 'email', 'telefono']
+    success_url = '/hoteles/huespedes/gestion/'
+
+
+class HuespedDeleteView(DeleteView):
+    model = Huesped
+    template_name = 'hoteles/eliminar_huesped.html'
+    success_url = '/hoteles/huespedes/gestion/'
+
+#reservas
+
+class ReservaListView(ListView):
+    model = Reserva
+    template_name = 'hoteles/lista_reservas.html'
+    context_object_name = 'reservas'
+    queryset = Reserva.objects.select_related(
+        'huesped', 'habitacion', 'habitacion__hotel'
+    ).order_by('-created_at')
+
+
+class ReservaCreateView(CreateView):
+    model = Reserva
+    form_class = ReservaForm
+    template_name = 'hoteles/crear_reserva.html'
+    success_url = '/hoteles/reservas/gestion/'
+
+    def form_valid(self, form):
+        reserva = form.save(commit=False)
+        noches = (reserva.fecha_fin - reserva.fecha_inicio).days
+        reserva.total_pago = noches * reserva.habitacion.precio_por_noche
+        reserva.save()
+        return redirect(self.success_url)
+
+
+class ReservaUpdateView(UpdateView):
+    model = Reserva
+    form_class = ReservaForm
+    template_name = 'hoteles/editar_reserva.html'
+    success_url = '/hoteles/reservas/gestion/'
+
+    def form_valid(self, form):
+        reserva = form.save(commit=False)
+        noches = (reserva.fecha_fin - reserva.fecha_inicio).days
+        reserva.total_pago = noches * reserva.habitacion.precio_por_noche
+        reserva.save()
+        return redirect(self.success_url)

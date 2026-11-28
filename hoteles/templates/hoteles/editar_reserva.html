@@ -1,0 +1,29 @@
+
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Editar Reserva | LaManchaland Hotel{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Editar reserva</h2>
+
+    <p>¡Una reserva requiere modificaciones! ¡Actualizad los registros de nuestro noble viajero!</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="form-buttons">
+            <button type="submit" class="btn-crear">
+                Guardar cambios
+            </button>
+
+            <a href="{% url 'lista_reservas' %}" class="btn-volver">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

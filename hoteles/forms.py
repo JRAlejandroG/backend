@@ -1,0 +1,96 @@
+
+from django import forms
+from django.contrib.auth.forms import UserCreationForm
+from .models import Huesped, Habitacion, Reserva
+
+
+class RegistroForm(UserCreationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Usuario
+        self.fields['username'].max_length = 50
+        self.fields['username'].label = 'Nombre de usuario'
+        self.fields['username'].help_text = 'Máximo 50 caracteres (letras, números o @/./+/-/_).'
+        self.fields['username'].widget.attrs.update({
+            'maxlength': '50',
+            'placeholder': 'Nombre de usuario',
+        })
+
+        # Contraseña
+        self.fields['password1'].label = 'Contraseña'
+        self.fields['password1'].help_text = 'Mínimo 8 caracteres. Evita claves comunes o solo números.'
+        self.fields['password1'].widget.attrs.update({
+            'placeholder': 'Contraseña',
+        })
+
+        # Confirmar contraseña
+        self.fields['password2'].label = 'Confirmar contraseña'
+        self.fields['password2'].help_text = 'Repite la misma contraseña.'
+        self.fields['password2'].widget.attrs.update({
+            'placeholder': 'Confirmar contraseña',
+        })
+
+
+class ReservaForm(forms.ModelForm):
+
+    class Meta:
+        model = Reserva
+        fields = [
+            'huesped',
+            'habitacion',
+            'fecha_inicio',
+            'fecha_fin',
+            'estado',
+        ]
+
+        widgets = {
+            'fecha_inicio': forms.DateInput(attrs={
+                'type': 'date'
+            }),
+            'fecha_fin': forms.DateInput(attrs={
+                'type': 'date'
+            }),
+        }
+
+        labels = {
+            'huesped': 'Huésped',
+            'habitacion': 'Habitación',
+            'fecha_inicio': 'Fecha de entrada',
+            'fecha_fin': 'Fecha de salida',
+            'estado': 'Estado de la reserva',
+        }
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        habitacion = cleaned_data.get('habitacion')
+        fecha_inicio = cleaned_data.get('fecha_inicio')
+        fecha_fin = cleaned_data.get('fecha_fin')
+
+        # Validar fechas
+        if fecha_inicio and fecha_fin:
+            if fecha_inicio >= fecha_fin:
+                self.add_error(
+                    'fecha_fin',
+                    'La salida debe ser posterior a la entrada.'
+                )
+
+        # Validar disponibilidad
+        if habitacion and fecha_inicio and fecha_fin:
+            reservas = Reserva.objects.filter(
+                habitacion=habitacion,
+                fecha_inicio__lt=fecha_fin,
+                fecha_fin__gt=fecha_inicio,
+            ).exclude(estado='CAN')
+
+            if self.instance.pk:
+                reservas = reservas.exclude(pk=self.instance.pk)
+
+            if reservas.exists():
+                self.add_error(
+                    'habitacion',
+                    'Esta habitación ya tiene una reserva para esas fechas.'
+                )
+
+        return cleaned_data

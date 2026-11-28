@@ -22,6 +22,19 @@
     <p>Donde los sueños y las atracciones nunca terminan...</p>
 </header>
 
+<nav>
+    {% if user.is_authenticated %}
+        <span>¡Adelante, noble administrador, {{ user.username }}! ¡Alza tu estandarte y dirige este magnífico establecimiento hacia la gloria! ¡Que ni las reservas ni las habitaciones escapen a tu diligente gestión!</span>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Iniciar sesión</a>
+        <a href="{% url 'register' %}">Registrarse</a>
+    {% endif %}
+</nav>
+
     <main>
         {% block content %}
         {% endblock %}

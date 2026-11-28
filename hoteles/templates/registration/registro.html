@@ -1,0 +1,50 @@
+```django
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Registrarse | LaManchaland{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col">
+        <form method="post">
+            {% csrf_token %}
+
+            <h2>Crear cuenta</h2>
+
+            {% if form.errors %}
+                <div class="error-texto">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p>{{ field.label }}: {{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="campo-registro">
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="ayuda-texto">
+                            {{ field.help_text|safe }}
+                        </small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit">
+                Registrarse
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+```

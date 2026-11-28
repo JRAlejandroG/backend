@@ -1,5 +1,6 @@
 * {
     box-sizing: border-box;
+    text-decoration: none;
 }
 
 body {
@@ -331,12 +332,14 @@ footer {
     max-width: 700px;
     margin: 30px auto;
     padding: 30px;
+    font-family: Georgia, serif;
 }
 
 .form-container label {
     display: block;
     margin-bottom: 8px;
     color: #d4af37;
+    font-family: Georgia, serif;
     font-weight: bold;
 }
 
@@ -855,4 +858,189 @@ footer {
 .form-container a.btn-volver:last-child,
 .form-container a.btn-home:last-child {
     margin-right: 0;
+}
+
+/* Formulario de registro: misma tipografía Georgia del resto del sitio */
+.campo-registro {
+    margin-bottom: 18px;
+}
+
+.campo-registro label {
+    display: block;
+    margin-bottom: 6px;
+    color: #d4af37;
+    font-family: Georgia, serif;
+    font-weight: bold;
+}
+
+.campo-registro input {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    color: #f0e6d2;
+    background: #1b0c10;
+    border: 1px solid #8f1727;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.25s;
+}
+
+.campo-registro input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+}
+
+.ayuda-texto,
+.campo-registro ul,
+.campo-registro li,
+.helptext {
+    display: block;
+    margin-top: 6px;
+    color: #c5baba;
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.45;
+}
+
+.campo-registro ul {
+    margin: 6px 0 0 0;
+    padding-left: 18px;
+}
+
+.campo-registro li {
+    display: list-item;
+    margin-top: 0;
+    margin-bottom: 3px;
+}
+
+.error-texto {
+    display: block;
+    margin-top: 6px;
+    color: #ff7b89;
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+}
+
+/* Campos y botón de registro */
+form input[type="text"],
+form input[type="password"],
+form input[type="email"] {
+    padding: 8px 12px;
+    margin: 4px 0;
+    color: #f0e6d2;
+    background-color: #1b0c10;
+    border: 1px solid #8f1727;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.25s;
+}
+
+form input[type="text"]:focus,
+form input[type="password"]:focus,
+form input[type="email"]:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+}
+
+/* Botones de formulario / sesión (sin tocar .hotel-card ni .gestion-heading) */
+form button[type="submit"] {
+    padding: 8px 16px;
+    color: #f1c40f;
+    background: linear-gradient(135deg, #50101a, #25090e);
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+form button[type="submit"]:hover {
+    color: #fff3c4;
+    background: #751b29;
+    border-color: #f1c40f;
+}
+
+/* Separación limpia para enlaces/controles superiores de sesión */
+a[href*="login"],
+a[href*="registro"],
+a[href*="logout"] {
+    margin-right: 10px;
+}
+
+/* Botón "Cerrar sesión" superior más compacto y con fondo oscuro/dorado */
+form[action*="logout"] button[type="submit"],
+form button[name*="logout"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    margin-top: 4px;
+    color: #f1c40f;
+    background: linear-gradient(135deg, #50101a, #1b080c);
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+form[action*="logout"] button[type="submit"]:hover,
+form button[name*="logout"]:hover {
+    color: #fff0a6;
+    background: linear-gradient(135deg, #751b29, #2b0a10);
+    border-color: #f1c40f;
+}
+
+/* Enlaces superiores "Iniciar sesión" y "Registrarse" sin subrayado feo y bien separados */
+a[href*="login"],
+a[href*="registro"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    margin-right: 8px;
+    color: #f1c40f;
+    background: rgba(27, 12, 16, 0.85);
+    border: 1px solid #8f1727;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+a[href*="login"]:hover,
+a[href*="registro"]:hover {
+    color: #fff0a6;
+    border-color: #d4af37;
+    background: #3b141c;
+}
+
+/* Saludo de usuario autenticado en la barra de navegación */
+/* Etiqueta elegante y sobria para "Hola, usuario   " en la barra de sesión */
+nav > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 12px 6px 0;
+    padding: 5px 10px 5px 12px;
+    color: #f6e7c1;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), rgba(27, 12, 16, 0.55));
+    border-left: 3px solid #d4af37;
+    border-radius: 0 6px 6px 0;
+    font-family: Georgia, serif;
+    font-size: 0.92rem;
+    font-weight: normal;
+    letter-spacing: 0.3px;
 }

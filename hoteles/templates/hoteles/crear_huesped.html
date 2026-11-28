@@ -1,0 +1,30 @@
+
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Registrar Huésped | LaManchaland Hotel{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Registrar nuevo huésped</h2>
+
+    <p>¡Un nuevo viajero se dispone a ingresar a nuestro glorioso establecimiento! ¡Registrad sus datos para que su aventura jamás caiga en el olvido!</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="form-buttons">
+            <button type="submit" class="btn-crear">
+                Registrar huésped
+            </button>
+
+            <a href="{% url 'lista_huespedes' %}" class="btn-volver">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

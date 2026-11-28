@@ -1,0 +1,29 @@
+
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Crear Reserva | LaManchaland Hotel{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Registrar nueva reserva</h2>
+
+    <p>¡Un noble viajero desea hospedarse en nuestro magnífico establecimiento! ¡Registrad su próxima estadía!</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="form-buttons">
+            <button type="submit" class="btn-crear">
+                Confirmar reserva
+            </button>
+
+            <a href="{% url 'lista_reservas' %}" class="btn-volver">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

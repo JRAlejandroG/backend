@@ -1,0 +1,32 @@
+
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Eliminar Huésped | LaManchaland Hotel{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Eliminar huésped</h2>
+
+    <p>¡Atención! Esta acción retirará al siguiente viajero de nuestros registros. ¿Estáis seguros de proceder?</p>
+
+    <h3>{{ object.nombre }} {{ object.apellido }}</h3>
+
+    <p>Documento: {{ object.documento_identidad }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-buttons">
+            <button type="submit" class="btn-desactivar">
+                Confirmar eliminación
+            </button>
+
+            <a href="{% url 'lista_huespedes' %}" class="btn-volver">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
