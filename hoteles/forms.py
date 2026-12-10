@@ -4,32 +4,76 @@ from django.contrib.auth.forms import UserCreationForm
 from .models import Huesped, Habitacion, Reserva
 
 
+
 class RegistroForm(UserCreationForm):
+    first_name = forms.CharField(
+        max_length=150,
+        label='Nombre',
+        required=True,
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Tu nombre',
+        })
+    )
+
+    last_name = forms.CharField(
+        max_length=150,
+        label='Apellido',
+        required=True,
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Tu apellido',
+        })
+    )
+
+    email = forms.EmailField(
+        label='Correo electrónico',
+        required=True,
+        widget=forms.EmailInput(attrs={
+            'placeholder': 'correo@ejemplo.com',
+        })
+    )
+
+    class Meta(UserCreationForm.Meta):
+        fields = ('username', 'first_name', 'last_name', 'email')
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # Usuario
         self.fields['username'].max_length = 50
         self.fields['username'].label = 'Nombre de usuario'
-        self.fields['username'].help_text = 'Máximo 50 caracteres (letras, números o @/./+/-/_).'
+        self.fields['username'].help_text = (
+            'Máximo 50 caracteres (letras, números o @/./+/-/_).'
+        )
         self.fields['username'].widget.attrs.update({
             'maxlength': '50',
             'placeholder': 'Nombre de usuario',
         })
 
-        # Contraseña
         self.fields['password1'].label = 'Contraseña'
-        self.fields['password1'].help_text = 'Mínimo 8 caracteres. Evita claves comunes o solo números.'
+        self.fields['password1'].help_text = (
+            'Mínimo 8 caracteres. Evita claves comunes o solo números.'
+        )
         self.fields['password1'].widget.attrs.update({
             'placeholder': 'Contraseña',
         })
 
-        # Confirmar contraseña
         self.fields['password2'].label = 'Confirmar contraseña'
         self.fields['password2'].help_text = 'Repite la misma contraseña.'
         self.fields['password2'].widget.attrs.update({
             'placeholder': 'Confirmar contraseña',
         })
+
+    def save(self, commit=True):
+        usuario = super().save(commit=False)
+
+        # Los registros públicos nunca reciben privilegios administrativos.
+        usuario.is_active = True
+        usuario.is_staff = False
+        usuario.is_superuser = False
+
+        if commit:
+            usuario.save()
+
+        return usuario
 
 
 class ReservaForm(forms.ModelForm):

@@ -1,7 +1,7 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 from datetime import date
-
+from django.conf import settings
 
 class Hotel(models.Model):
     nombre = models.CharField(max_length=100)
@@ -93,6 +93,7 @@ class Huesped(models.Model):
         return f"{self.nombre} {self.apellido}"
 
 
+
 class Reserva(models.Model):
     ESTADOS_RESERVA = [
         ('PEN', 'Pendiente'),
@@ -106,24 +107,37 @@ class Reserva(models.Model):
         on_delete=models.CASCADE,
         related_name='reservas'
     )
+
     habitacion = models.ForeignKey(
         Habitacion,
         on_delete=models.CASCADE,
         related_name='reservas'
     )
+
+    usuario_creador = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name='reservas_creadas',
+        null=True,
+        blank=True
+    )
+
     fecha_inicio = models.DateField()
     fecha_fin = models.DateField()
+
     estado = models.CharField(
         max_length=3,
         choices=ESTADOS_RESERVA,
         default='PEN'
     )
+
     total_pago = models.DecimalField(
         max_digits=10,
         decimal_places=2,
         null=True,
         blank=True
     )
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -155,4 +169,3 @@ class Reserva(models.Model):
 
     def __str__(self):
         return f"Reserva #{self.id} - {self.huesped}"
-

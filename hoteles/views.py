@@ -5,6 +5,7 @@ from django.views.decorators.http import require_POST
 from rest_framework import viewsets
 from django.contrib import messages
 from django.contrib.auth import login
+from django.contrib.auth.models import Group
 from .forms import RegistroForm, ReservaForm
 
 from .models import Hotel, Habitacion, Huesped, Reserva
@@ -159,22 +160,38 @@ class HabitacionDeleteView(DeleteView):
             'pk': self.object.hotel.pk
         })  
 
+
 def registro(request):
     if request.method == 'POST':
         form = RegistroForm(request.POST)
 
         if form.is_valid():
             usuario = form.save()
+
+            # Obtener o crear el grupo Aventurero
+            aventureros, _ = Group.objects.get_or_create(
+                name='Aventurero'
+            )
+
+            # Asignar el grupo al nuevo usuario
+            usuario.groups.add(aventureros)
+
+            # Iniciar sesión automáticamente
             login(request, usuario)
-            messages.success(request, 'Cuenta creada correctamente.')
+
+            messages.success(
+                request,
+                '¡Bienvenido a LaManchaland, Aventurero!'
+            )
+
             return redirect('home')
+
     else:
         form = RegistroForm()
 
     return render(request, 'registration/registro.html', {
-    'form': form
-})
-
+        'form': form
+    })
 
 class HuespedListView(ListView):
     model = Huesped
@@ -208,10 +225,20 @@ class ReservaListView(ListView):
     model = Reserva
     template_name = 'hoteles/lista_reservas.html'
     context_object_name = 'reservas'
-    queryset = Reserva.objects.select_related(
-        'huesped', 'habitacion', 'habitacion__hotel'
-    ).order_by('-created_at')
 
+    def get_queryset(self):
+        reservas = Reserva.objects.select_related(
+            'huesped',
+            'habitacion',
+            'habitacion__hotel'
+        ).order_by('-created_at')
+
+        if self.request.user.is_superuser:
+            return reservas
+
+        return reservas.filter(
+            usuario_creador=self.request.user
+        )
 
 class ReservaCreateView(CreateView):
     model = Reserva
@@ -221,6 +248,7 @@ class ReservaCreateView(CreateView):
 
     def form_valid(self, form):
         reserva = form.save(commit=False)
+        reserva.usuario_creador = self.request.user
         noches = (reserva.fecha_fin - reserva.fecha_inicio).days
         reserva.total_pago = noches * reserva.habitacion.precio_por_noche
         reserva.save()
@@ -233,9 +261,22 @@ class ReservaUpdateView(UpdateView):
     template_name = 'hoteles/editar_reserva.html'
     success_url = '/hoteles/reservas/gestion/'
 
+    def get_queryset(self):
+        reservas = Reserva.objects.all()
+
+        if self.request.user.is_superuser:
+            return reservas
+
+        return reservas.filter(
+            usuario_creador=self.request.user
+        )
+
     def form_valid(self, form):
         reserva = form.save(commit=False)
+
         noches = (reserva.fecha_fin - reserva.fecha_inicio).days
         reserva.total_pago = noches * reserva.habitacion.precio_por_noche
+
         reserva.save()
+
         return redirect(self.success_url)
