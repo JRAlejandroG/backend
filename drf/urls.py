@@ -26,3 +26,5 @@ urlpatterns = [
 
 # Manejador del error 404 para todo el proyecto
 handler404 = 'hoteles.views.pagina_no_encontrada'
+# Manejador del error 403 para todo el proyecto
+handler403 = 'hoteles.views.acceso_prohibido'

@@ -6,7 +6,16 @@ from rest_framework import viewsets
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.models import Group
-from .forms import RegistroForm, ReservaForm
+from .forms import (
+    RegistroForm,
+    ReservaForm,
+    ReservaAventureroForm,
+    HuespedAventureroForm
+)
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.decorators import login_required, permission_required
+from rest_framework.permissions import IsAdminUser
+from django.db import transaction
 
 from .models import Hotel, Habitacion, Huesped, Reserva
 
@@ -25,10 +34,14 @@ def home(request):
 def pagina_no_encontrada(request, exception):
     return render(request, 'hoteles/404.html', status=404)
 
+def acceso_prohibido(request, exception):
+    return render(request, 'hoteles/403.html', status=403)
+
 
 class HotelViewSet(viewsets.ModelViewSet):
     queryset = Hotel.objects.all()
     serializer_class = HotelSerializer
+
 
 
 class HabitacionViewSet(viewsets.ModelViewSet):
@@ -46,14 +59,24 @@ class HuespedViewSet(viewsets.ModelViewSet):
     serializer_class = HuespedSerializer
 
 
-class HotellistView(ListView):
+class HotellistView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'hoteles.view_hotel'
     model = Hotel
     template_name = 'hoteles/lista_hoteles.html'
     context_object_name = 'hoteles'
     queryset = Hotel.objects.all()
 
+    
+class HotelConsultaView(LoginRequiredMixin, ListView):
+    model = Hotel
+    template_name = 'hoteles/consulta_hoteles.html'
+    context_object_name = 'hoteles'
+    queryset = Hotel.objects.filter(activo=True)
 
-class HotelCreateView(CreateView):
+
+
+class HotelCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'hoteles.add_hotel'
     model = Hotel
     template_name = 'hoteles/crear_hotel.html'
     fields = [
@@ -67,7 +90,8 @@ class HotelCreateView(CreateView):
     success_url = '/hoteles/lista/'
 
 
-class HotelUpdateView(UpdateView):
+class HotelUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    permission_required = 'hoteles.change_hotel'
     model = Hotel
     template_name = 'hoteles/editar_hotel.html'
     fields = [
@@ -80,7 +104,8 @@ class HotelUpdateView(UpdateView):
     ]
     success_url = '/hoteles/lista/'
 
-
+@login_required
+@permission_required('hoteles.change_hotel', raise_exception=True)
 @require_POST
 def cambiar_estado_hotel(request, pk):
     hotel = get_object_or_404(Hotel, pk=pk)
@@ -89,7 +114,8 @@ def cambiar_estado_hotel(request, pk):
 
     return redirect('lista_hoteles')
 
-
+@login_required
+@permission_required('hoteles.view_hotel', raise_exception=True)
 def gestion_hotel(request, pk):
     hotel = get_object_or_404(Hotel, pk=pk)
 
@@ -214,14 +240,30 @@ class HuespedUpdateView(UpdateView):
     success_url = '/hoteles/huespedes/gestion/'
 
 
+
 class HuespedDeleteView(DeleteView):
     model = Huesped
     template_name = 'hoteles/eliminar_huesped.html'
     success_url = '/hoteles/huespedes/gestion/'
 
+    def form_valid(self, form):
+        from django.contrib import messages
+        from django.db.models import ProtectedError
+
+        try:
+            messages.success(self.request, 'Huésped eliminado correctamente.')
+            return super().form_valid(form)
+
+        except ProtectedError:
+            messages.error(
+                self.request,
+                'No se puede eliminar este huésped porque tiene reservas asociadas.'
+            )
+            return redirect(self.success_url)
+
 #reservas
 
-class ReservaListView(ListView):
+class ReservaListView(LoginRequiredMixin, ListView):
     model = Reserva
     template_name = 'hoteles/lista_reservas.html'
     context_object_name = 'reservas'
@@ -240,7 +282,8 @@ class ReservaListView(ListView):
             usuario_creador=self.request.user
         )
 
-class ReservaCreateView(CreateView):
+class ReservaCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'hoteles.add_reserva'
     model = Reserva
     form_class = ReservaForm
     template_name = 'hoteles/crear_reserva.html'
@@ -255,7 +298,8 @@ class ReservaCreateView(CreateView):
         return redirect(self.success_url)
 
 
-class ReservaUpdateView(UpdateView):
+class ReservaUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    permission_required = 'hoteles.change_reserva'
     model = Reserva
     form_class = ReservaForm
     template_name = 'hoteles/editar_reserva.html'
@@ -280,3 +324,75 @@ class ReservaUpdateView(UpdateView):
         reserva.save()
 
         return redirect(self.success_url)
+
+@login_required
+def reserva_aventurero(request):
+
+    # obtener hotel seleccionado
+    hotel_id = request.GET.get('hotel')
+
+    if not hotel_id or not hotel_id.isdigit():
+        return redirect('consulta_hoteles')
+
+    hotel = get_object_or_404(
+        Hotel,
+        pk=hotel_id,
+        activo=True
+    )
+
+    if request.method == 'POST':
+
+        form_reserva = ReservaAventureroForm(
+            request.POST,
+            hotel=hotel
+        )
+
+        form_huesped = HuespedAventureroForm(
+    request.POST,
+    usuario=request.user
+)
+
+        if form_reserva.is_valid() and form_huesped.is_valid():
+
+            with transaction.atomic():
+
+                # registrar huesped
+                huesped = form_huesped.save()
+
+                # crear reserva
+                reserva = form_reserva.save(commit=False)
+                reserva.huesped = huesped
+                reserva.usuario_creador = request.user
+                reserva.estado = 'PEN'
+
+                # calcular total
+                noches = (reserva.fecha_fin - reserva.fecha_inicio).days
+                reserva.total_pago = noches * reserva.habitacion.precio_por_noche
+
+                reserva.save()
+
+            messages.success(
+                request,
+                '¡Vuestra reserva ha sido registrada, noble aventurero!'
+            )
+
+            return redirect('lista_reservas')
+
+    else:
+
+        form_reserva = ReservaAventureroForm(hotel=hotel)
+
+        form_huesped = HuespedAventureroForm(
+            usuario=request.user,
+             initial={
+                'nombre': request.user.first_name,
+                'apellido': request.user.last_name,
+                'email': request.user.email,
+    }
+)
+
+    return render(request, 'hoteles/reserva_aventurero.html', {
+        'form_reserva': form_reserva,
+        'form_huesped': form_huesped,
+        'hotel': hotel,
+    })

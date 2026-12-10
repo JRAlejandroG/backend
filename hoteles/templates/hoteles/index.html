@@ -1,9 +1,10 @@
-
 {% extends 'hoteles/base.html' %}
 
 {% block title %}LaManchaland - Hotel Management{% endblock %}
 
 {% block content %}
+
+{% if user.is_superuser %}
 
 <h2>Panel de Control General</h2>
 
@@ -12,15 +13,15 @@
     <a href="/hoteles/huespedes/gestion/" class="card">
         <h3>Registro de Visitantes</h3>
         <p>
-           ¡Oh, nobles viajeros! ¡Registrad a cada nuevo huésped, otorgadles sus gloriosos pases de entrada y conservad el registro de sus aventuras y estancias en nuestro magnífico parque! 
+           ¡Oh, nobles viajeros! ¡Registrad a cada nuevo huésped, otorgadles sus gloriosos pases de entrada y conservad el registro de sus aventuras y estancias en nuestro magnífico parque!
            ¡Que ninguna hazaña ni visitante caiga en el olvido!
         </p>
     </a>
 
-    <a href="/hoteles/lista" class="card">
+    <a href="/hoteles/lista/" class="card">
         <h3>Control de hoteles</h3>
         <p>
-            ¡Nobles encargados, prestad atención! ¡Supervisad las gloriosas suites, sus espacios para viajeros y el estado de nuestras instalaciones! 
+            ¡Nobles encargados, prestad atención! ¡Supervisad las gloriosas suites, sus espacios para viajeros y el estado de nuestras instalaciones!
             ¡Que ni una sola habitación caiga en el abandono mientras esta digna administración siga en pie!
         </p>
     </a>
@@ -28,11 +29,39 @@
     <a href="/hoteles/reservas/gestion/" class="card">
         <h3>Gestión de Reservas</h3>
         <p>
-            ¡Adelante, nobles anfitriones! ¡Gestionad las llegadas y partidas de nuestros estimados viajeros, y aseguraos de que cada servicio adicional sea debidamente registrado y facturado! 
+            ¡Adelante, nobles anfitriones! ¡Gestionad las llegadas y partidas de nuestros estimados viajeros, y aseguraos de que cada servicio adicional sea debidamente registrado y facturado!
             ¡Que ningún huésped abandone este glorioso establecimiento sin recibir la atención que merece!
         </p>
     </a>
 
 </div>
 
-{% endblock %}
+{% elif user.is_authenticated %}
+
+<h2>Panel del Aventurero</h2>
+
+<div class="card-grid">
+
+    <a href="{% url 'consulta_hoteles' %}" class="card">
+        <h3>Reservar habitación</h3>
+        <p>
+            ¡Adelante, noble aventurero! Explorad nuestros
+            magníficos hoteles y escoged vuestro aposento
+            para descansar tras vuestras gloriosas hazañas.
+        </p>
+    </a>
+
+    <a href="{% url 'lista_reservas' %}" class="card">
+        <h3>Mis reservas</h3>
+        <p>
+            ¡Contemplad el registro de vuestras estancias!
+            Consultad vuestras reservas y preparaos para
+            vuestra próxima aventura en LaManchaland.
+        </p>
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}  

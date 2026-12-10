@@ -138,3 +138,89 @@ class ReservaForm(forms.ModelForm):
                 )
 
         return cleaned_data
+
+class ReservaAventureroForm(ReservaForm):
+
+    class Meta(ReservaForm.Meta):
+        fields = [
+            'habitacion',
+            'fecha_inicio',
+            'fecha_fin',
+        ]
+
+    def __init__(self, *args, hotel=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # habitaciones disponibles
+        habitaciones = Habitacion.objects.filter(
+            estado='DIS',
+            hotel__activo=True
+        )
+
+        # filtrar por hotel
+        if hotel is not None:
+            habitaciones = habitaciones.filter(hotel=hotel)
+        else:
+            habitaciones = habitaciones.none()
+
+        self.fields['habitacion'].queryset = habitaciones
+
+class HuespedAventureroForm(forms.ModelForm):
+
+    class Meta:
+        model = Huesped
+        fields = [
+            'nombre',
+            'apellido',
+            'documento_identidad',
+            'email',
+            'telefono',
+        ]
+
+        labels = {
+            'nombre': 'Nombre',
+            'apellido': 'Apellido',
+            'documento_identidad': 'Documento de identidad',
+            'email': 'Correo electrónico',
+            'telefono': 'Teléfono',
+        }
+
+    def __init__(self, *args, usuario=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.usuario = usuario
+        self.huesped_existente = None
+
+    def clean_documento_identidad(self):
+        documento = self.cleaned_data['documento_identidad']
+
+        # buscar huesped existente
+        huesped = Huesped.objects.filter(
+            documento_identidad=documento
+        ).first()
+
+        if huesped:
+            # comprobar reservas propias
+            autorizado = Reserva.objects.filter(
+                huesped=huesped,
+                usuario_creador=self.usuario
+            ).exists()
+
+            if not autorizado:
+                raise forms.ValidationError(
+                    'No se puede utilizar este documento de identidad.'
+                )
+
+            self.huesped_existente = huesped
+
+        return documento
+
+    def validate_unique(self):
+        if self.huesped_existente is None:
+            super().validate_unique()
+
+    def save(self, commit=True):
+        # reutilizar huesped registrado
+        if self.huesped_existente is not None:
+            return self.huesped_existente
+
+        return super().save(commit=commit)

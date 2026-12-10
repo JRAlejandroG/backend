@@ -1,16 +1,25 @@
-```django
 {% extends 'hoteles/base.html' %}
+{% load static %}
 
 {% block title %}Iniciar sesión | LaManchaland{% endblock %}
 
 {% block content %}
 
-<div class="row">
-    <div class="col">
-        <form action="" method="post" class="form-login">
+<div class="login-container">
+
+    <div class="login-imagen">
+    <img src="{% static 'hoteles/img/login.png' %}"
+         alt="Entrada de LaManchaland">
+    </div>
+
+    <div class="login-panel">
+
+        <form method="post" class="login-formulario">
             {% csrf_token %}
 
-            <h2>Iniciar sesión</h2>
+            <h2>¡Bienvenido, aventurero!</h2>
+
+            <p>Las puertas de LaManchaland aguardan tu llegada.</p>
 
             <div class="form-group">
                 <label for="username">Nombre de usuario</label>
@@ -28,12 +37,21 @@
                 </div>
             {% endif %}
 
+            <input type="hidden" name="next" value="{{ next }}">
+
             <button type="submit" class="btn-login">
                 Iniciar sesión
             </button>
+
+            <p class="login-registro">
+                ¿Aún no eres un aventurero?
+                <a href="{% url 'register' %}">Regístrate</a>
+            </p>
+
         </form>
+
     </div>
+
 </div>
 
 {% endblock %}
-```

@@ -1,0 +1,41 @@
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Reservar habitación | LaManchaland{% endblock %}
+
+{% block content %}
+
+<h2>¡Reservad vuestro aposento!</h2>
+
+<p>
+    ¡Noble aventurero! Tras vuestras gloriosas hazañas,
+    merecéis un digno descanso en los magníficos
+    aposentos de LaManchaland.
+</p>
+
+<form method="post" class="form-aventurero">
+    {% csrf_token %}
+
+    <h3>Datos del aventurero</h3>
+
+    {{ form_huesped.as_p }}
+
+    <h3>Detalles de vuestra estancia</h3>
+
+    {{ form_reserva.as_p }}
+
+    <p>
+        ¡Vuestra solicitud quedará pendiente de la
+        aprobación de nuestra noble administradora Sancho!
+    </p>
+
+    <button type="submit">
+        Confirmar reserva
+    </button>
+
+    <a href="{% url 'home' %}" class="btn-volver">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

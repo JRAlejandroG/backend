@@ -6,48 +6,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}LaManchaland Hotel{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'hoteles/css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'hoteles/css/estilos.css' %}?v=7">
 </head>
 <body>
+
     <header>
-    <div class="avatar-container">
-    {% if request.path == '/ruta-invalida-404' %}
-        <img src="{% static 'hoteles/img/sadncho.jpg' %}" alt="Sancho">
-    {% else %}
-        <img src="{% static 'hoteles/img/sancho.jpg' %}" alt="Gerente Sancho">
-    {% endif %}
-</div>
+        <div class="avatar-container">
+            {% if request.path == '/ruta-invalida-404' %}
+                <img src="{% static 'hoteles/img/sadncho.jpg' %}" alt="Sancho">
+            {% else %}
+                <img src="{% static 'hoteles/img/sancho.jpg' %}" alt="Gerente Sancho">
+            {% endif %}
+        </div>
 
-    <h1>LaManchaland Hotel</h1>
-    <p>Donde los sueños y las atracciones nunca terminan...</p>
-</header>
-    
-<nav>
+        <h1>LaManchaland Hotel</h1>
+        <p>Donde los sueños y las atracciones nunca terminan...</p>
+    </header>
+
     {% if user.is_authenticated %}
-
-        <p>
-            Usuario: {{ user.username }} |
-            Superusuario: {{ user.is_superuser }} |
-            Staff: {{ user.is_staff }}
-        </p>
+    <nav>
 
         {% if user.is_superuser %}
-            <span>
-                ¡Adelante, noble administradora Sancho, {{ user.username }}!
-                ¡Que ni las reservas ni las habitaciones escapen a tu diligente gestión!
-            </span>
-            <a href="{% url 'lista_hoteles' %}">Gestionar hoteles</a>
-            <a href="{% url 'lista_huespedes' %}">Gestionar huéspedes</a>
-            <a href="{% url 'lista_reservas' %}">Gestionar reservas</a>
+            <span>¡Adelante, noble administradora Sancho, {{ user.username }}!</span>
+    {% if request.resolver_match.url_name != 'home' %}
 
+        <a href="{% url 'lista_hoteles' %}">Gestionar hoteles</a>
+        <a href="{% url 'lista_huespedes' %}">Gestionar huéspedes</a>
+        <a href="{% url 'lista_reservas' %}">Gestionar reservas</a>
+
+{% endif %}
         {% else %}
-            <span>
-                ¡Bienvenido, Aventurero {{ user.username }}!
-                ¡Que comience tu aventura en LaManchaland!
-            </span>
-
-            <a href="{% url 'lista_hoteles' %}">Consultar hoteles</a>
-            <a href="{% url 'lista_reservas' %}">Mis reservas</a>
+            <span>¡Bienvenido, Aventurero {{ user.username }}! ¡Que comience tu aventura!</span>
         {% endif %}
 
         <form method="post" action="{% url 'logout' %}">
@@ -55,11 +44,8 @@
             <button type="submit">Cerrar sesión</button>
         </form>
 
-    {% else %}
-        <a href="{% url 'login' %}">Iniciar sesión</a>
-        <a href="{% url 'register' %}">Registrarse</a>
+    </nav>
     {% endif %}
-</nav>
 
     <main>
         {% block content %}
@@ -69,5 +55,6 @@
     <footer>
         <p>&copy; 2026 LaManchaland Hotel</p>
     </footer>
+
 </body>
 </html>

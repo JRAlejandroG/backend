@@ -1,0 +1,40 @@
+{% extends 'hoteles/base.html' %}
+{% load static %}
+
+{% block title %}403 | Acceso prohibido{% endblock %}
+
+{% block content %}
+
+<div class="error-403">
+
+    <div class="error-403-imagen">
+        <img src="{% static 'hoteles/img/angrysancho.png' %}"
+             alt="Sancho enojada">
+    </div>
+
+    <div class="error-403-contenido">
+
+        <h1>403</h1>
+
+        <h2>¡ACCESO PROHIBIDO!</h2>
+
+        <p>
+            ¡¿Quién os ha permitido entrar aquí,
+            insolente aventurero?!
+        </p>
+
+        <p>
+            ¡Por orden de la administradora Sancho,
+            retirad vuestra presencia de estos aposentos!
+            ¡Carecéis de los permisos necesarios!
+        </p>
+
+        <a href="{% url 'home' %}" class="btn-volver">
+            Volver al inicio
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

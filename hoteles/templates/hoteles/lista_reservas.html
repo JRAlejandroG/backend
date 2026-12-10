@@ -1,25 +1,47 @@
-
 {% extends 'hoteles/base.html' %}
 
-{% block title %}Gestión de Reservas | LaManchaland Hotel{% endblock %}
+{% block title %}
+    {% if user.is_superuser %}
+        Gestión de Reservas | LaManchaland Hotel
+    {% else %}
+        Mis reservas | LaManchaland Hotel
+    {% endif %}
+{% endblock %}
 
 {% block content %}
 
 <div class="hotel-heading">
     <div>
-        <h2>Gestión de Reservas</h2>
-        <p>¡Oh, nobles viajeros! ¡Consultad las reservas de nuestro magnífico establecimiento y organizad las próximas estadías!</p>
+        {% if user.is_superuser %}
+            <h2>Gestión de Reservas</h2>
+            <p>
+                ¡Oh, nobles viajeros! ¡Consultad las reservas de nuestro
+                magnífico establecimiento y organizad las próximas estadías!
+            </p>
+        {% else %}
+            <h2>Mis reservas</h2>
+            <p>
+                ¡Noble aventurero! Contemplad el registro de vuestras
+                gloriosas estancias en LaManchaland.
+            </p>
+        {% endif %}
     </div>
 
-    <a href="{% url 'crear_reserva' %}" class="btn-crear">
-        Crear reserva
-    </a>
+    {% if user.is_superuser %}
+        <a href="{% url 'crear_reserva' %}" class="btn-crear">
+            Crear reserva
+        </a>
+    {% else %}
+        <a href="{% url 'consulta_hoteles' %}" class="btn-crear">
+            Reservar habitación
+        </a>
+    {% endif %}
 </div>
 
 {% if reservas %}
 <div class="hotel-card">
     <div class="hotel-info">
-        <table>
+        <table class="tabla-reservas">
             <thead>
                 <tr>
                     <th>N.º Reserva</th>
@@ -30,7 +52,10 @@
                     <th>Salida</th>
                     <th>Estado</th>
                     <th>Total</th>
-                    <th>Acciones</th>
+
+                    {% if user.is_superuser %}
+                        <th>Acciones</th>
+                    {% endif %}
                 </tr>
             </thead>
 
@@ -44,14 +69,17 @@
                     <td>{{ reserva.fecha_inicio }}</td>
                     <td>{{ reserva.fecha_fin }}</td>
                     <td>{{ reserva.get_estado_display }}</td>
-                    <td>${{ reserva.total_pago|default:"Pendiente" }}</td>
-                    <td>
-                        <div class="hotel-actions">
-                            <a href="{% url 'editar_reserva' reserva.pk %}" class="btn-editar">
-                                Editar
-                            </a>
-                        </div>
-                    </td>
+                    <td>${{ reserva.total_pago|default_if_none:"Pendiente" }}</td>
+
+                    {% if user.is_superuser %}
+                        <td>
+                            <div class="hotel-actions">
+                                <a href="{% url 'editar_reserva' reserva.pk %}" class="btn-editar">
+                                    Editar
+                                </a>
+                            </div>
+                        </td>
+                    {% endif %}
                 </tr>
                 {% endfor %}
             </tbody>
@@ -61,11 +89,23 @@
 
 {% else %}
 <div class="empty-hotels">
-    <h3>¡Aún no hay reservas registradas!</h3>
-    <p>¡Esperamos la llegada de nuestros próximos viajeros!</p>
+
+    {% if user.is_superuser %}
+        <h3>¡Aún no hay reservas registradas!</h3>
+        <p>¡Esperamos la llegada de nuestros próximos viajeros!</p>
+    {% else %}
+        <h3>¡Aún no habéis reservado vuestro aposento!</h3>
+        <p>
+            ¡Adelante, noble aventurero!
+            ¡Vuestra próxima gran aventura os aguarda!
+        </p>
+    {% endif %}
+
 </div>
 {% endif %}
 
-<a href="{% url 'home' %}" class="btn-volver">Volver al inicio</a>
+<a href="{% url 'home' %}" class="btn-volver">
+    Volver al inicio
+</a>
 
 {% endblock %}

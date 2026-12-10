@@ -1044,3 +1044,263 @@ nav > span {
     font-weight: normal;
     letter-spacing: 0.3px;
 }
+
+/* Pantalla de inicio de sesión */
+
+.login-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    gap: 30px;
+    background: #13090b;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* Imagen lateral */
+
+.login-imagen {
+    flex: 1.4;
+    min-width: 0;
+}
+
+.login-imagen img {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border: 6px double #d4af37;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Formulario lateral */
+
+.login-panel {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+}
+
+.login-formulario {
+    width: 100%;
+}
+
+.login-formulario h2 {
+    color: #d4af37;
+    text-align: center;
+}
+
+.login-formulario input:not([type="hidden"]) {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.login-formulario .btn-login {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.login-registro {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* error 403 */
+
+.error-403 {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 30px;
+    margin: 40px auto;
+    background: #13090b;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+}
+
+.error-403-imagen {
+    flex: 1;
+    min-width: 0;
+}
+
+.error-403-imagen img {
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 6px double #d4af37;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.error-403-contenido {
+    flex: 1;
+    text-align: center;
+}
+
+.error-403-contenido h1 {
+    font-size: 100px;
+    color: #d4af37;
+    margin: 0;
+}
+
+.error-403-contenido h2 {
+    color: #ff4545;
+    font-size: 28px;
+}
+
+.error-403-contenido p {
+    color: #e0d8d8;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.error-403-contenido .btn-volver {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+    .error-403 {
+        flex-direction: column;
+    }
+
+    .error-403-imagen {
+        width: 100%;
+    }
+}
+
+/* formulario aventurero */
+
+.form-aventurero {
+    max-width: 700px;
+    margin: 30px auto;
+    color-scheme: dark;
+}
+
+.form-aventurero h3 {
+    color: #d4af37;
+    border-bottom: 1px solid #8b2635;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+.form-aventurero label {
+    display: block;
+    color: #d4af37;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-aventurero input,
+.form-aventurero select {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #1a1012;
+    color: #e0d8d8;
+    border: 1px solid #8b2635;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-aventurero select option {
+    background: #1a1012;
+    color: #e0d8d8;
+}
+
+.form-aventurero input:focus,
+.form-aventurero select:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+}
+
+.form-aventurero p {
+    margin-bottom: 20px;
+}   
+
+/* atajos de navegacion */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px;
+    width: 100%;
+}
+
+nav > a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    font-size: 14px;
+    color: #d4af37;
+    background: #261316;
+    border: 1px solid #94782e;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+nav > a:hover {
+    background: #d4af37;
+    color: #13090b;
+    border-color: #d4af37;
+}
+
+/* tabla de reservas */
+
+.hotel-info:has(.tabla-reservas) {
+    overflow-x: auto;
+}
+
+.tabla-reservas {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tabla-reservas th {
+    padding: 15px 12px;
+    color: #d4af37;
+    background: #30151b;
+    border-bottom: 2px solid #d4af37;
+    text-align: left;
+}
+
+.tabla-reservas td {
+    padding: 18px 12px;
+    border-bottom: 1px solid #70202b;
+    vertical-align: middle;
+    text-align: left;
+}
+
+.tabla-reservas tbody tr:nth-child(even) {
+    background: rgba(143, 23, 39, 0.08);
+}
+
+.tabla-reservas tbody tr:hover {
+    background: rgba(212, 175, 55, 0.08);
+}
+
+.tabla-reservas td:nth-child(7),
+.tabla-reservas td:nth-child(8) {
+    white-space: nowrap;
+}
+
+.tabla-reservas td:nth-child(8) {
+    color: #d4af37;
+    font-weight: bold;
+}

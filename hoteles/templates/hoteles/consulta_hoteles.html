@@ -1,0 +1,41 @@
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Consultar hoteles | LaManchaland{% endblock %}
+
+{% block content %}
+
+<h2>Hoteles de LaManchaland</h2>
+
+<p>¡Noble aventurero! Descubre los maravillosos establecimientos que aguardan tu llegada.</p>
+
+<div class="card-grid">
+
+    {% for hotel in hoteles %}
+
+        <div class="card">
+            <h3>{{ hotel.nombre }}</h3>
+
+            <p>Dirección: {{ hotel.direccion }}</p>
+            <p>Categoría: {{ hotel.categoria_estrellas }} estrellas</p>
+            <p>{{ hotel.descripcion }}</p>
+            <p>Teléfono: {{ hotel.telefono }}</p>
+            <p>Correo: {{ hotel.email_contacto }}</p>
+
+            <a href="{% url 'reserva_aventurero' %}?hotel={{ hotel.pk }}"
+               class="btn-volver">
+                Reservar habitación
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No hay hoteles disponibles actualmente.</p>
+
+    {% endfor %}
+
+</div>
+
+<a href="{% url 'home' %}" class="btn-volver">Volver al inicio</a>
+
+{% endblock %}

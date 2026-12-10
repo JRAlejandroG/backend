@@ -15,11 +15,13 @@ urlpatterns = [
 
 
     # Hoteles
+    path('consulta/', views.HotelConsultaView.as_view(), name='consulta_hoteles'),  
     path('lista/', views.HotellistView.as_view(), name='lista_hoteles'),
     path('crear/', views.HotelCreateView.as_view(), name='crear_hotel'),
     path('editar/<int:pk>/', views.HotelUpdateView.as_view(), name='editar_hotel'),
     path('cambiar-estado/<int:pk>/', views.cambiar_estado_hotel, name='cambiar_estado_hotel'),
-
+    path('reservas/aventurero/', views.reserva_aventurero, name='reserva_aventurero'),
+    
     # Gestion del hotel
     path('gestion/<int:pk>/', views.gestion_hotel, name='gestion_hotel'),
 
