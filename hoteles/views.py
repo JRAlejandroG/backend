@@ -10,11 +10,17 @@ from .forms import (
     RegistroForm,
     ReservaForm,
     ReservaAventureroForm,
-    HuespedAventureroForm
+    HuespedAventureroForm,
+    GrupoForm
 )
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.mixins import (
+    LoginRequiredMixin,
+    PermissionRequiredMixin,
+    UserPassesTestMixin
+)
 from django.contrib.auth.decorators import login_required, permission_required
-from rest_framework.permissions import IsAdminUser
+from rest_framework.permissions import BasePermission, DjangoModelPermissions
+from rest_framework.authentication import SessionAuthentication
 from django.db import transaction
 
 from .models import Hotel, Habitacion, Huesped, Reserva
@@ -27,6 +33,7 @@ from .serializer import (
 )
 
 
+@login_required
 def home(request):
     return render(request, 'hoteles/index.html')
 
@@ -35,26 +42,68 @@ def pagina_no_encontrada(request, exception):
     return render(request, 'hoteles/404.html', status=404)
 
 def acceso_prohibido(request, exception):
-    return render(request, 'hoteles/403.html', status=403)
+
+    rol = 'Visitante'
+
+    if request.user.is_authenticated:
+
+        if request.user.is_superuser:
+            rol = 'Administradora Sancho'
+        else:
+            grupos = list(
+                request.user.groups.exclude(
+                    name='Aventurero'
+                ).values_list('name', flat=True)
+            )
+
+            rol = ', '.join(grupos) if grupos else 'Aventurero'
+
+    return render(request, 'hoteles/403.html', {
+        'rol': rol
+    }, status=403)
+
+# acceso rechazado por csrf
+def acceso_forastero(request, reason=""):
+    return render(request, 'hoteles/403_forastero.html', status=403)
+
+class PermisosAPI(DjangoModelPermissions):
+    perms_map = {
+        **DjangoModelPermissions.perms_map,
+        'GET': ['%(app_label)s.view_%(model_name)s'],
+        'HEAD': ['%(app_label)s.view_%(model_name)s'],
+    }
+
+
+class SoloSuperusuario(BasePermission):
+    def has_permission(self, request, view):
+        return bool(request.user.is_authenticated and request.user.is_superuser)
 
 
 class HotelViewSet(viewsets.ModelViewSet):
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [SoloSuperusuario, PermisosAPI]
     queryset = Hotel.objects.all()
     serializer_class = HotelSerializer
 
 
 
 class HabitacionViewSet(viewsets.ModelViewSet):
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [SoloSuperusuario, PermisosAPI]
     queryset = Habitacion.objects.all()
     serializer_class = HabitacionSerializer
 
 
 class ReservaViewSet(viewsets.ModelViewSet):
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [SoloSuperusuario, PermisosAPI]
     queryset = Reserva.objects.all()
     serializer_class = ReservaSerializer
 
 
 class HuespedViewSet(viewsets.ModelViewSet):
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [SoloSuperusuario, PermisosAPI]
     queryset = Huesped.objects.all()
     serializer_class = HuespedSerializer
 
@@ -115,7 +164,7 @@ def cambiar_estado_hotel(request, pk):
     return redirect('lista_hoteles')
 
 @login_required
-@permission_required('hoteles.view_hotel', raise_exception=True)
+@permission_required(('hoteles.view_hotel', 'hoteles.view_habitacion'), raise_exception=True)
 def gestion_hotel(request, pk):
     hotel = get_object_or_404(Hotel, pk=pk)
 
@@ -131,7 +180,8 @@ def gestion_hotel(request, pk):
     })
 
 
-class HabitacionCreateView(CreateView):
+class HabitacionCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'hoteles.add_habitacion'
     model = Habitacion
     template_name = 'hoteles/crear_habitacion.html'
     fields = [
@@ -154,7 +204,8 @@ class HabitacionCreateView(CreateView):
         return reverse('gestion_hotel', kwargs={'pk': self.kwargs['pk']})
 
 
-class HabitacionUpdateView(UpdateView):
+class HabitacionUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    permission_required = 'hoteles.change_habitacion'
     model = Habitacion
     template_name = 'hoteles/editar_habitacion.html'
     fields = [
@@ -177,7 +228,8 @@ class HabitacionUpdateView(UpdateView):
         })
 
 
-class HabitacionDeleteView(DeleteView):
+class HabitacionDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    permission_required = 'hoteles.delete_habitacion'
     model = Habitacion
     template_name = 'hoteles/eliminar_habitacion.html'
 
@@ -219,21 +271,24 @@ def registro(request):
         'form': form
     })
 
-class HuespedListView(ListView):
+class HuespedListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'hoteles.view_huesped'
     model = Huesped
     template_name = 'hoteles/lista_huespedes.html'
     context_object_name = 'huespedes'
     queryset = Huesped.objects.all().order_by('-created_at')
 
 
-class HuespedCreateView(CreateView):
+class HuespedCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'hoteles.add_huesped'
     model = Huesped
     template_name = 'hoteles/crear_huesped.html'
     fields = ['nombre', 'apellido', 'documento_identidad', 'email', 'telefono']
     success_url = '/hoteles/huespedes/gestion/'
 
 
-class HuespedUpdateView(UpdateView):
+class HuespedUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    permission_required = 'hoteles.change_huesped'
     model = Huesped
     template_name = 'hoteles/editar_huesped.html'
     fields = ['nombre', 'apellido', 'documento_identidad', 'email', 'telefono']
@@ -241,7 +296,8 @@ class HuespedUpdateView(UpdateView):
 
 
 
-class HuespedDeleteView(DeleteView):
+class HuespedDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    permission_required = 'hoteles.delete_huesped'
     model = Huesped
     template_name = 'hoteles/eliminar_huesped.html'
     success_url = '/hoteles/huespedes/gestion/'
@@ -251,8 +307,9 @@ class HuespedDeleteView(DeleteView):
         from django.db.models import ProtectedError
 
         try:
+            respuesta = super().form_valid(form)
             messages.success(self.request, 'Huésped eliminado correctamente.')
-            return super().form_valid(form)
+            return respuesta
 
         except ProtectedError:
             messages.error(
@@ -275,7 +332,7 @@ class ReservaListView(LoginRequiredMixin, ListView):
             'habitacion__hotel'
         ).order_by('-created_at')
 
-        if self.request.user.is_superuser:
+        if self.request.user.has_perm('hoteles.view_reserva'):
             return reservas
 
         return reservas.filter(
@@ -306,14 +363,7 @@ class ReservaUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView)
     success_url = '/hoteles/reservas/gestion/'
 
     def get_queryset(self):
-        reservas = Reserva.objects.all()
-
-        if self.request.user.is_superuser:
-            return reservas
-
-        return reservas.filter(
-            usuario_creador=self.request.user
-        )
+        return Reserva.objects.all()
 
     def form_valid(self, form):
         reserva = form.save(commit=False)
@@ -331,7 +381,7 @@ def reserva_aventurero(request):
     # obtener hotel seleccionado
     hotel_id = request.GET.get('hotel')
 
-    if not hotel_id or not hotel_id.isdigit():
+    if not hotel_id or not hotel_id.isdecimal():
         return redirect('consulta_hoteles')
 
     hotel = get_object_or_404(
@@ -348,9 +398,9 @@ def reserva_aventurero(request):
         )
 
         form_huesped = HuespedAventureroForm(
-    request.POST,
-    usuario=request.user
-)
+            request.POST,
+            usuario=request.user
+        )
 
         if form_reserva.is_valid() and form_huesped.is_valid():
 
@@ -384,15 +434,105 @@ def reserva_aventurero(request):
 
         form_huesped = HuespedAventureroForm(
             usuario=request.user,
-             initial={
+            initial={
                 'nombre': request.user.first_name,
                 'apellido': request.user.last_name,
                 'email': request.user.email,
-    }
-)
+            }
+        )
 
     return render(request, 'hoteles/reserva_aventurero.html', {
         'form_reserva': form_reserva,
         'form_huesped': form_huesped,
         'hotel': hotel,
     })
+
+@login_required
+@permission_required('hoteles.change_reserva', raise_exception=True)
+@require_POST
+def cambiar_estado_reserva(request, pk):
+
+    nuevo_estado = request.POST.get('estado')
+
+    # validar estado
+    if nuevo_estado not in ['CON', 'CAN']:
+        messages.error(request, 'Estado no válido.')
+        return redirect('lista_reservas')
+
+    # actualizar reserva pendiente
+    actualizada = Reserva.objects.filter(
+        pk=pk,
+        estado='PEN'
+    ).update(estado=nuevo_estado)
+
+    if not actualizada:
+        messages.error(request, 'La reserva ya no está pendiente.')
+        return redirect('lista_reservas')
+
+    if nuevo_estado == 'CON':
+        messages.success(
+            request,
+            '¡La estancia del noble aventurero ha sido aprobada!'
+        )
+    else:
+        messages.success(
+            request,
+            '¡La solicitud del aventurero ha sido rechazada!'
+        )
+
+    return redirect('lista_reservas')   
+
+# acceso exclusivo de administradores
+class AdminGrupoMixin(LoginRequiredMixin, UserPassesTestMixin):
+
+    def test_func(self):
+        return self.request.user.is_superuser
+
+
+# listar grupos
+class GrupoListView(AdminGrupoMixin, ListView):
+    model = Group
+    template_name = 'hoteles/lista_grupos.html'
+    context_object_name = 'grupos'
+    ordering = ['name']
+
+
+# crear grupo
+class GrupoCreateView(AdminGrupoMixin, CreateView):
+    model = Group
+    form_class = GrupoForm
+    template_name = 'hoteles/crear_grupo.html'
+
+    def get_success_url(self):
+        return reverse('lista_grupos')
+
+
+# editar grupo
+class GrupoUpdateView(AdminGrupoMixin, UpdateView):
+    model = Group
+    form_class = GrupoForm
+    template_name = 'hoteles/editar_grupo.html'
+
+    def get_success_url(self):
+        return reverse('lista_grupos')
+
+
+# eliminar grupo
+class GrupoDeleteView(AdminGrupoMixin, DeleteView):
+    model = Group
+    template_name = 'hoteles/eliminar_grupo.html'
+
+    def get_success_url(self):
+        return reverse('lista_grupos')
+
+    def form_valid(self, form):
+
+        # proteger grupos principales
+        if self.object.name in ['Aventurero', 'Administradora Sancho']:
+            messages.error(
+                self.request,
+                'No se pueden eliminar los grupos principales.'
+            )
+            return redirect('lista_grupos')
+
+        return super().form_valid(form)

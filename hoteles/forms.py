@@ -1,8 +1,8 @@
-
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from .models import Huesped, Habitacion, Reserva
-
+from django.contrib.auth.models import Group, Permission
+from django.contrib.auth import get_user_model
 
 
 class RegistroForm(UserCreationForm):
@@ -224,3 +224,160 @@ class HuespedAventureroForm(forms.ModelForm):
             return self.huesped_existente
 
         return super().save(commit=commit)
+
+# traducir permisos
+class PermisoChoiceField(forms.ModelMultipleChoiceField):
+
+    def label_from_instance(self, permiso):
+
+        acciones = {
+            'add': 'Crear',
+            'change': 'Editar',
+            'delete': 'Eliminar',
+            'view': 'Consultar',
+        }
+
+        modelos = {
+            'hotel': 'hoteles',
+            'habitacion': 'habitaciones',
+            'huesped': 'huéspedes',
+            'reserva': 'reservas',
+        }
+
+        accion = permiso.codename.split('_', 1)[0]
+        modelo = permiso.content_type.model
+
+        return (
+            f'{acciones.get(accion, accion)} '
+            f'{modelos.get(modelo, modelo)}'
+        )
+
+
+class GrupoForm(forms.ModelForm):
+
+    permissions = PermisoChoiceField(
+        queryset=Permission.objects.filter(
+            content_type__app_label='hoteles'
+        ).order_by('content_type__model', 'codename'),
+        widget=forms.CheckboxSelectMultiple,
+        required=False,
+        label='Permisos'
+    )
+
+    usuarios = forms.ModelMultipleChoiceField(
+        queryset=get_user_model().objects.filter(
+            is_superuser=False,
+            is_staff=False
+        ).order_by('username'),
+        widget=forms.CheckboxSelectMultiple,
+        required=False,
+        label='Integrantes del grupo'
+    )
+
+    class Meta:
+        model = Group
+        fields = [
+            'name',
+            'permissions',
+            'usuarios',
+        ]
+
+        labels = {
+            'name': 'Nombre del grupo',
+        }
+
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'placeholder': 'Nombre del grupo',
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # cargar integrantes
+        if self.instance.pk:
+            self.fields['usuarios'].initial = (
+                self.instance.user_set.filter(
+                    is_superuser=False,
+                    is_staff=False
+                )
+            )
+
+        # proteger grupos principales
+        if self.instance.pk and self.instance.name in [
+            'Aventurero',
+            'Administradora Sancho'
+        ]:
+            self.fields['name'].disabled = True
+            self.fields['permissions'].disabled = True
+            self.fields['usuarios'].disabled = True
+
+        # agrupar permisos por modelo
+    def permisos_agrupados(self):
+
+        categorias = {
+            'hotel': 'Hoteles',
+            'habitacion': 'Habitaciones',
+            'huesped': 'Huéspedes',
+            'reserva': 'Reservas',
+        }
+
+        orden = {
+            'view': 0,
+            'add': 1,
+            'change': 2,
+            'delete': 3,
+        }
+
+        opciones = {
+            str(opcion.data['value']): opcion
+            for opcion in self['permissions']
+        }
+
+        grupos = []
+
+        for modelo, nombre in categorias.items():
+
+            permisos = self.fields['permissions'].queryset.filter(
+                content_type__model=modelo
+            )
+
+            permisos = sorted(
+                permisos,
+                key=lambda p: orden.get(
+                    p.codename.split('_', 1)[0], 99
+                )
+            )
+
+            grupos.append({
+                'nombre': nombre,
+                'permisos': [
+                    opciones[str(permiso.pk)]
+                    for permiso in permisos
+                ],
+            })
+
+        return grupos
+
+    def save(self, commit=True):
+        grupo = super().save(commit=commit)
+
+        if commit:
+            # conservar administradores
+            administradores = grupo.user_set.filter(
+                is_superuser=True
+            )
+
+            protegidos = grupo.user_set.filter(
+                is_staff=True
+            )
+
+            integrantes = set(self.cleaned_data['usuarios'])
+            integrantes.update(administradores)
+            integrantes.update(protegidos)
+
+            # actualizar integrantes
+            grupo.user_set.set(integrantes)
+
+        return grupo    

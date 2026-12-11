@@ -7,12 +7,14 @@
 <div class="hotel-heading">
     <div>
         <h2>Nuestros hoteles</h2>
-        <p>Gestiona los alojamientos de nuestro reino.</p>
+        <p>Contemplad los gloriosos alojamientos de nuestro reino.</p>
     </div>
 
-    <a href="{% url 'crear_hotel' %}" class="btn-crear">
-        + Registrar hotel
-    </a>
+    {% if perms.hoteles.add_hotel %}
+        <a href="{% url 'crear_hotel' %}" class="btn-crear">
+            + Registrar hotel
+        </a>
+    {% endif %}
 </div>
 
 <div class="card-grid">
@@ -41,26 +43,40 @@
 
             <div class="hotel-actions">
 
-                <a href="{% url 'gestion_hotel' hotel.pk %}" class="btn-gestionar">
-                    Gestionar habitaciones
-                </a>
+                {% if perms.hoteles.view_habitacion %}
+                    <a href="{% url 'gestion_hotel' hotel.pk %}" class="btn-gestionar">
 
-                <a href="{% url 'editar_hotel' hotel.pk %}" class="btn-editar">
-                    Editar hotel
-                </a>
-
-                <form method="POST" action="{% url 'cambiar_estado_hotel' hotel.pk %}">
-                    {% csrf_token %}
-
-                    <button type="submit"
-                            class="{% if hotel.activo %}btn-desactivar{% else %}btn-activar{% endif %}">
-                        {% if hotel.activo %}
-                            Desactivar
+                        {% if perms.hoteles.change_habitacion or perms.hoteles.add_habitacion or perms.hoteles.delete_habitacion %}
+                            Gestionar habitaciones
                         {% else %}
-                            Activar
+                            Consultar habitaciones
                         {% endif %}
-                    </button>
-                </form>
+
+                    </a>
+                {% endif %}
+
+                {% if perms.hoteles.change_hotel %}
+
+                    <a href="{% url 'editar_hotel' hotel.pk %}" class="btn-editar">
+                        Editar hotel
+                    </a>
+
+                    <form method="POST" action="{% url 'cambiar_estado_hotel' hotel.pk %}">
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="{% if hotel.activo %}btn-desactivar{% else %}btn-activar{% endif %}">
+
+                            {% if hotel.activo %}
+                                Desactivar
+                            {% else %}
+                                Activar
+                            {% endif %}
+
+                        </button>
+                    </form>
+
+                {% endif %}
 
             </div>
 
@@ -77,6 +93,8 @@
 
 </div>
 
-<a href="{% url 'home' %}" class="btn-volver">Volver al inicio</a>
+<a href="{% url 'home' %}" class="btn-volver">
+    Volver al inicio
+</a>
 
 {% endblock %}

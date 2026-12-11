@@ -1,0 +1,47 @@
+{% extends 'hoteles/base.html' %}
+{% load static %}
+
+{% block title %}403 | Un forastero{% endblock %}
+
+{% block content %}
+
+<div class="error-403 error-forastero">
+
+    <div class="error-403-imagen">
+        <img src="{% static 'hoteles/img/unforastero.png' %}"
+             alt="Sancho y el forastero">
+    </div>
+
+    <div class="error-403-contenido">
+
+        <h1>403</h1>
+
+        <h2>¡VAYA, VAYA... UN FORASTERO!</h2>
+
+        <p>
+            ¡¿Acaso creísteis que vuestras artimañas
+            pasarían inadvertidas ante mis ojos?!
+        </p>
+
+        <p>
+            ¡Qué osadía la vuestra!
+            Las puertas de LaManchaland no se abren
+            mediante semejantes tretas.
+        </p>
+
+        <p>
+            ¡Oh, no os preocupéis, noble forastero!
+            Vuestra salida de nuestras instalaciones
+            corre por mi cuenta.
+            ¡Fuhahahahaha!
+        </p>
+
+        <a href="{% url 'home' %}" class="btn-volver">
+            Volver al inicio
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

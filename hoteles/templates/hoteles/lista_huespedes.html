@@ -7,12 +7,14 @@
 <div class="hotel-heading">
     <div>
         <h2>Gestión de Huéspedes</h2>
-        <p>¡Oh, nobles viajeros! ¡Registrad a cada nuevo huésped, otorgadles sus gloriosos pases de entrada y conservad el registro de sus aventuras y estancias en nuestro magnífico parque! ¡Que ninguna hazaña ni visitante caiga en el olvido!</p>
+        <p>¡Oh, nobles anfitriones! Registrad a cada huésped que cruce las puertas de nuestro glorioso hotel. ¡Que sus estancias sean dignas de la realeza!</p>
     </div>
 
-    <a href="{% url 'crear_huesped' %}" class="btn-crear">
-        Registrar huésped
-    </a>
+    {% if perms.hoteles.add_huesped %}
+        <a href="{% url 'crear_huesped' %}" class="btn-crear">
+            Registrar huésped
+        </a>
+    {% endif %}
 </div>
 
 {% if huespedes %}
@@ -26,7 +28,10 @@
                     <th>Documento</th>
                     <th>Correo</th>
                     <th>Teléfono</th>
-                    <th>Acciones</th>
+
+                    {% if perms.hoteles.change_huesped or perms.hoteles.delete_huesped %}
+                        <th>Acciones</th>
+                    {% endif %}
                 </tr>
             </thead>
 
@@ -38,17 +43,26 @@
                     <td>{{ huesped.documento_identidad }}</td>
                     <td>{{ huesped.email }}</td>
                     <td>{{ huesped.telefono }}</td>
+
+                    {% if perms.hoteles.change_huesped or perms.hoteles.delete_huesped %}
                     <td>
                         <div class="hotel-actions">
-                            <a href="{% url 'editar_huesped' huesped.pk %}" class="btn-editar">
-                                Editar
-                            </a>
 
-                            <a href="{% url 'eliminar_huesped' huesped.pk %}" class="btn-desactivar">
-                                Eliminar
-                            </a>
+                            {% if perms.hoteles.change_huesped %}
+                                <a href="{% url 'editar_huesped' huesped.pk %}" class="btn-editar">
+                                    Editar
+                                </a>
+                            {% endif %}
+
+                            {% if perms.hoteles.delete_huesped %}
+                                <a href="{% url 'eliminar_huesped' huesped.pk %}" class="btn-desactivar">
+                                    Eliminar
+                                </a>
+                            {% endif %}
+
                         </div>
                     </td>
+                    {% endif %}
                 </tr>
                 {% endfor %}
             </tbody>

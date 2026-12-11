@@ -1,20 +1,27 @@
-
 {% extends 'hoteles/base.html' %}
 
-{% block title %}Gestión de habitaciones | LaManchaland{% endblock %}
+{% block title %}Habitaciones | LaManchaland{% endblock %}
 
 {% block content %}
 
 <div class="gestion-heading">
     <div>
         <h2>{{ hotel.nombre }}</h2>
-        <p>Distribución y gestión de habitaciones.</p>
+
+        {% if perms.hoteles.change_habitacion or perms.hoteles.add_habitacion %}
+            <p>Distribución y gestión de habitaciones.</p>
+        {% else %}
+            <p>Distribución y consulta de habitaciones.</p>
+        {% endif %}
     </div>
 
     <div class="hotel-actions">
-        <a href="{% url 'crear_habitacion' hotel.pk %}" class="btn-crear">
-            + Agregar habitación
-        </a>
+
+        {% if perms.hoteles.add_habitacion %}
+            <a href="{% url 'crear_habitacion' hotel.pk %}" class="btn-crear">
+                + Agregar habitación
+            </a>
+        {% endif %}
 
         <a href="{% url 'lista_hoteles' %}" class="btn-volver">
             Volver a hoteles
@@ -38,13 +45,37 @@
             </div>
 
             <div class="habitaciones">
+
                 {% for habitacion in habitaciones %}
-                    <a href="{% url 'editar_habitacion' habitacion.pk %}"
-                       class="habitacion estado-{{ habitacion.estado|lower }}"
-                       title="Editar habitación {{ habitacion.numero }}">
-                        <span>{{ habitacion.numero }}</span>
-                    </a>
+
+                    {% if perms.hoteles.change_habitacion %}
+
+                        <a href="{% url 'editar_habitacion' habitacion.pk %}"
+                           class="habitacion estado-{{ habitacion.estado|lower }}"
+                           title="Editar habitación {{ habitacion.numero }}">
+                            <span>{{ habitacion.numero }}</span>
+                        </a>
+
+                    {% elif perms.hoteles.delete_habitacion %}
+
+                        <a href="{% url 'eliminar_habitacion' habitacion.pk %}"
+                           class="habitacion estado-{{ habitacion.estado|lower }}"
+                           title="Eliminar habitación {{ habitacion.numero }}">
+                            <span>{{ habitacion.numero }}</span>
+                        </a>
+
+                    {% else %}
+
+                        <div class="habitacion estado-{{ habitacion.estado|lower }}"
+                             title="Habitación {{ habitacion.numero }} - {{ habitacion.get_estado_display }}"
+                             style="cursor: default;">
+                            <span>{{ habitacion.numero }}</span>
+                        </div>
+
+                    {% endif %}
+
                 {% endfor %}
+
             </div>
 
         </div>

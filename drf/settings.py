@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'hoteles'
+    'drf_yasg',
+    'hoteles',
 ]
 
 MIDDLEWARE = [
@@ -133,8 +134,6 @@ MAILERS = {
     },
 }
 
-STATIC_URL = 'static/'
-
 if DEBUG:
     STATICFILES_DIRS = []
 
@@ -143,3 +142,30 @@ LOGIN_URL = '/hoteles/login/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = 'login'
 
+# pagina de rechazo csrf
+CSRF_FAILURE_VIEW = 'hoteles.views.acceso_forastero'
+
+# configuracion de sesiones
+SESSION_COOKIE_AGE = 3600
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SESSION_SAVE_EVERY_REQUEST = True
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+
+# seguridad de cookies
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+
+# formatos de fechas
+REST_FRAMEWORK = {
+    'DATETIME_FORMAT': '%Y-%m-%d %H:%M:%S',
+
+    'DATETIME_INPUT_FORMATS': [
+        '%d-%m-%Y %H:%M:%S',
+        '%d-%m-%Y',
+        'iso-8601',
+    ],
+
+    'DATE_FORMAT': '%d-%m-%Y',
+
+    'DATE_INPUT_FORMATS': ['%d-%m-%Y'],
+}

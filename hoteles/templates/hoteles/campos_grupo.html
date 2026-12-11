@@ -1,0 +1,38 @@
+{{ form.non_field_errors }}
+
+<div class="grupo-nombre">
+    {{ form.name.label_tag }}
+    {{ form.name }}
+    {{ form.name.errors }}
+</div>
+
+<h3>Permisos del grupo</h3>
+
+{{ form.permissions.errors }}
+
+<div class="permisos-grid">
+
+    {% for categoria in form.permisos_agrupados %}
+
+        <div class="permiso-categoria">
+
+            <h4>{{ categoria.nombre }}</h4>
+
+            {% for permiso in categoria.permisos %}
+
+                <div class="permiso-opcion">
+                    {{ permiso }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<h3>Integrantes del grupo</h3>
+
+{{ form.usuarios.errors }}
+{{ form.usuarios }}

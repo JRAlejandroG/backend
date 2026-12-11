@@ -1,0 +1,35 @@
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Eliminar grupo | LaManchaland{% endblock %}
+
+{% block content %}
+
+<h2>Eliminar grupo</h2>
+
+<div class="hotel-card">
+
+    <h3>¿Disolver la orden {{ object.name }}?</h3>
+
+    <p>
+        ¡Atención, noble administradora!
+        Esta acción no podrá deshacerse.
+    </p>
+
+    <p>
+        Los integrantes perderán los permisos
+        concedidos por este grupo.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit">Confirmar eliminación</button>
+
+        <a href="{% url 'lista_grupos' %}" class="btn-volver">
+            Cancelar
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}

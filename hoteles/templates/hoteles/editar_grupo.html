@@ -1,0 +1,26 @@
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Editar grupo | LaManchaland{% endblock %}
+
+{% block content %}
+
+<h2>Editar grupo: {{ object.name }}</h2>
+
+<p>
+    ¡Reorganizad las responsabilidades de vuestra
+    honorable orden!
+</p>
+
+<form method="post" class="form-aventurero form-grupo">
+    {% csrf_token %}
+
+    {% include 'hoteles/campos_grupo.html' %}
+
+    <button type="submit">Guardar cambios</button>
+
+    <a href="{% url 'lista_grupos' %}" class="btn-volver">
+        Cancelar
+    </a>
+</form>
+
+{% endblock %}

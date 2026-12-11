@@ -1,7 +1,7 @@
 {% extends 'hoteles/base.html' %}
 
 {% block title %}
-    {% if user.is_superuser %}
+    {% if perms.hoteles.view_reserva %}
         Gestión de Reservas | LaManchaland Hotel
     {% else %}
         Mis reservas | LaManchaland Hotel
@@ -12,11 +12,11 @@
 
 <div class="hotel-heading">
     <div>
-        {% if user.is_superuser %}
+        {% if perms.hoteles.view_reserva %}
             <h2>Gestión de Reservas</h2>
             <p>
-                ¡Oh, nobles viajeros! ¡Consultad las reservas de nuestro
-                magnífico establecimiento y organizad las próximas estadías!
+                ¡Oh, nobles anfitriones! ¡Consultad las reservas de nuestro
+                magnífico hotel y organizad las próximas estadías!
             </p>
         {% else %}
             <h2>Mis reservas</h2>
@@ -27,11 +27,11 @@
         {% endif %}
     </div>
 
-    {% if user.is_superuser %}
+    {% if perms.hoteles.add_reserva %}
         <a href="{% url 'crear_reserva' %}" class="btn-crear">
             Crear reserva
         </a>
-    {% else %}
+    {% elif not perms.hoteles.view_reserva %}
         <a href="{% url 'consulta_hoteles' %}" class="btn-crear">
             Reservar habitación
         </a>
@@ -53,7 +53,7 @@
                     <th>Estado</th>
                     <th>Total</th>
 
-                    {% if user.is_superuser %}
+                    {% if perms.hoteles.change_reserva %}
                         <th>Acciones</th>
                     {% endif %}
                 </tr>
@@ -71,12 +71,46 @@
                     <td>{{ reserva.get_estado_display }}</td>
                     <td>${{ reserva.total_pago|default_if_none:"Pendiente" }}</td>
 
-                    {% if user.is_superuser %}
+                    {% if perms.hoteles.change_reserva %}
                         <td>
-                            <div class="hotel-actions">
-                                <a href="{% url 'editar_reserva' reserva.pk %}" class="btn-editar">
+                            <div class="reserva-actions">
+
+                                <a href="{% url 'editar_reserva' reserva.pk %}"
+                                   class="reserva-editar">
                                     Editar
                                 </a>
+
+                                {% if reserva.estado == 'PEN' %}
+
+                                    <form method="post"
+                                          action="{% url 'cambiar_estado_reserva' reserva.pk %}"
+                                          class="reserva-decision">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                name="estado"
+                                                value="CON"
+                                                class="reserva-aceptar"
+                                                title="Aceptar reserva"
+                                                aria-label="Aceptar reserva">
+                                            ✓
+                                        </button>
+
+                                        <button type="submit"
+                                                name="estado"
+                                                value="CAN"
+                                                class="reserva-rechazar"
+                                                title="Rechazar reserva"
+                                                aria-label="Rechazar reserva"
+                                                onclick="return confirm('¿Deseas rechazar esta reserva?')">
+                                            ✕
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
                             </div>
                         </td>
                     {% endif %}
@@ -90,7 +124,7 @@
 {% else %}
 <div class="empty-hotels">
 
-    {% if user.is_superuser %}
+    {% if perms.hoteles.view_reserva %}
         <h3>¡Aún no hay reservas registradas!</h3>
         <p>¡Esperamos la llegada de nuestros próximos viajeros!</p>
     {% else %}

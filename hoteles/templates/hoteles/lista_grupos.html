@@ -1,0 +1,74 @@
+{% extends 'hoteles/base.html' %}
+
+{% block title %}
+    Gestión de Grupos | LaManchaland Hotel
+{% endblock %}
+
+{% block content %}
+
+<div class="hotel-heading">
+    <div>
+        <h2>Gestión de grupos y permisos</h2>
+        <p>
+            ¡Noble administradora Sancho! Organizad vuestras
+            filas y otorgad a cada grupo sus correspondientes
+            responsabilidades.
+        </p>
+    </div>
+
+    <a href="{% url 'crear_grupo' %}" class="btn-crear">
+        Crear grupo
+    </a>
+</div>
+
+{% for grupo in grupos %}
+
+<div class="hotel-card">
+    <div class="hotel-info">
+
+        <h3>{{ grupo.name }}</h3>
+
+        <p>Integrantes: {{ grupo.user_set.count }}</p>
+        <p>Permisos asignados: {{ grupo.permissions.count }}</p>
+
+        <h4>Permisos del grupo</h4>
+
+        {% for permiso in grupo.permissions.all %}
+            <p>• {{ permiso.name }}</p>
+        {% empty %}
+            <p>Sin permisos asignados.</p>
+        {% endfor %}
+
+    </div>
+
+    <div class="hotel-actions">
+
+        <a href="{% url 'editar_grupo' grupo.pk %}"
+           class="btn-editar">
+            Editar
+        </a>
+
+        {% if grupo.name != 'Aventurero' and grupo.name != 'Administradora Sancho' %}
+            <a href="{% url 'eliminar_grupo' grupo.pk %}"
+               class="btn-eliminar">
+                Eliminar
+            </a>
+        {% endif %}
+
+    </div>
+</div>
+
+{% empty %}
+
+<div class="empty-hotels">
+    <h3>¡Aún no hay grupos registrados!</h3>
+    <p>¡Es hora de organizar nuestras gloriosas filas!</p>
+</div>
+
+{% endfor %}
+
+<a href="{% url 'home' %}" class="btn-volver">
+    Volver al inicio
+</a>
+
+{% endblock %}

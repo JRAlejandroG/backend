@@ -1304,3 +1304,303 @@ nav > a:hover {
     color: #d4af37;
     font-weight: bold;
 }
+
+/* acciones de reservas */
+.reserva-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 110px;
+}
+
+/* boton editar */
+.reserva-actions .reserva-editar {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #392e15;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.reserva-actions .reserva-editar:hover {
+    background: #59451c;
+}
+
+/* botones de decision */
+.reserva-actions .reserva-decision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.reserva-actions .reserva-decision button {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    margin: 0;
+    font-size: 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* aceptar reserva */
+.reserva-actions .reserva-aceptar {
+    background: #193c26;
+    color: #a5e4ae;
+    border: 1px solid #478454;
+}
+
+.reserva-actions .reserva-aceptar:hover {
+    background: #285c39;
+}
+
+/* rechazar reserva */
+.reserva-actions .reserva-rechazar {
+    background: #491c25;
+    color: #ffb4b4;
+    border: 1px solid #a64a53;
+}
+
+.reserva-actions .reserva-rechazar:hover {
+    background: #752632;
+}
+
+/* boton eliminar grupo */
+.hotel-actions .btn-eliminar {
+    display: block;
+    padding: 12px 20px;
+    text-align: center;
+    background: #491c25;
+    color: #ffb4b4;
+    border: 1px solid #a64a53;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.hotel-actions .btn-eliminar:hover {
+    background: #752632;
+    color: #ffffff;
+}
+
+/* formulario de grupos */
+.form-grupo {
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+/* lista de permisos */
+.form-grupo #id_permissions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+/* tarjeta de permiso */
+.form-grupo #id_permissions > div {
+    background: #251318;
+    border: 1px solid #70202b;
+    border-radius: 8px;
+    padding: 12px;
+    transition: 0.2s;
+}
+
+.form-grupo #id_permissions > div:hover {
+    border-color: #d4af37;
+    background: #351c22;
+}
+
+/* alinear casillas */
+.form-grupo #id_permissions label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* diseño de checkbox */
+/* casillas personalizadas */
+.form-grupo input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    background: #180e11;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: 0.2s;
+}
+
+/* casilla seleccionada */
+.form-grupo input[type="checkbox"]:checked {
+    background: #d4af37;
+    border-color: #d4af37;
+}
+
+/* tick */
+.form-grupo input[type="checkbox"]:checked::before {
+    content: "✓";
+    color: #180e11;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* efecto al pasar el cursor */
+.form-grupo input[type="checkbox"]:hover {
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+/* enfoque con teclado */
+.form-grupo input[type="checkbox"]:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 3px;
+}
+
+/* integrantes del grupo */
+.form-grupo #id_usuarios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.form-grupo #id_usuarios > div {
+    background: #251318;
+    border: 1px solid #70202b;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.form-grupo #id_usuarios label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.form-grupo #id_usuarios > div:has(input:checked) {
+    background: #392e15;
+    border-color: #d4af37;
+}
+
+/* panel de sancho */
+.card-grid.panel-admin {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* adaptar a pantallas pequeñas */
+@media (max-width: 700px) {
+    .card-grid.panel-admin {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* cuadricula de categorias */
+.permisos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0 30px;
+}
+
+/* categoria de permisos */
+.permiso-categoria {
+    background: #251318;
+    border: 1px solid #70202b;
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 0.2s;
+}
+
+.permiso-categoria:hover {
+    border-color: #d4af37;
+}
+
+/* titulo de categoria */
+.permiso-categoria h4 {
+    color: #d4af37;
+    font-size: 18px;
+    margin: 0 0 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #70202b;
+}
+
+/* opciones de permisos */
+.permiso-opcion {
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.form-grupo .permiso-opcion label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.permiso-opcion:hover {
+    background: #351c22;
+}
+
+.permiso-opcion:has(input:checked) {
+    background: #392e15;
+    border-color: #d4af37;
+}
+
+/* casillas bloqueadas */
+.form-grupo input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* adaptar a pantallas pequeñas */
+@media (max-width: 700px) {
+    .permisos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* forastero */
+.error-forastero .error-403-imagen img {
+    width: 100%;
+    max-width: 650px;
+    border-radius: 12px;
+}
+
+.error-forastero h1 {
+    color: #b91c1c;
+}
+
+.error-forastero h2 {
+    color: #d4af37;
+}

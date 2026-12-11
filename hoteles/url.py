@@ -46,4 +46,15 @@ urlpatterns = [
     path('reservas/gestion/', views.ReservaListView.as_view(), name='lista_reservas'),
     path('reservas/gestion/crear/', views.ReservaCreateView.as_view(), name='crear_reserva'),
     path('reservas/gestion/<int:pk>/editar/', views.ReservaUpdateView.as_view(), name='editar_reserva'),
+    path(
+    'reservas/<int:pk>/estado/',
+    views.cambiar_estado_reserva,
+    name='cambiar_estado_reserva'
+),
+
+# Gestion de grupos
+path('grupos/', views.GrupoListView.as_view(), name='lista_grupos'),
+path('grupos/crear/', views.GrupoCreateView.as_view(), name='crear_grupo'),
+path('grupos/<int:pk>/editar/', views.GrupoUpdateView.as_view(), name='editar_grupo'),
+path('grupos/<int:pk>/eliminar/', views.GrupoDeleteView.as_view(), name='eliminar_grupo'),
 ]

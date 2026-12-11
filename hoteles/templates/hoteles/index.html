@@ -4,64 +4,91 @@
 
 {% block content %}
 
-{% if user.is_superuser %}
+{% if user.is_authenticated %}
 
-<h2>Panel de Control General</h2>
+{% if user.is_superuser or perms.hoteles.view_hotel or perms.hoteles.view_habitacion or perms.hoteles.view_huesped or perms.hoteles.view_reserva %}
 
-<div class="card-grid">
+    {% if user.is_superuser %}
+        <h2>Panel de Control General</h2>
+    {% else %}
+        <h2>Panel de los Nobles Encargados</h2>
+    {% endif %}
 
-    <a href="/hoteles/huespedes/gestion/" class="card">
-        <h3>Registro de Visitantes</h3>
-        <p>
-           ¡Oh, nobles viajeros! ¡Registrad a cada nuevo huésped, otorgadles sus gloriosos pases de entrada y conservad el registro de sus aventuras y estancias en nuestro magnífico parque!
-           ¡Que ninguna hazaña ni visitante caiga en el olvido!
-        </p>
-    </a>
+    <div class="card-grid panel-admin">
 
-    <a href="/hoteles/lista/" class="card">
-        <h3>Control de hoteles</h3>
-        <p>
-            ¡Nobles encargados, prestad atención! ¡Supervisad las gloriosas suites, sus espacios para viajeros y el estado de nuestras instalaciones!
-            ¡Que ni una sola habitación caiga en el abandono mientras esta digna administración siga en pie!
-        </p>
-    </a>
+        {% if perms.hoteles.view_huesped %}
+        <a href="{% url 'lista_huespedes' %}" class="card">
+            <h3>Registro de Visitantes</h3>
+            <p>
+                    ¡Oh, nobles anfitriones! Registrad a cada huésped que cruce las puertas de nuestro glorioso hotel.
+                 ¡Que sus estancias sean dignas de la realeza y que ningún viajero quede sin la hospitalidad que merece!
+            </p>
+        </a>
+        {% endif %}
 
-    <a href="/hoteles/reservas/gestion/" class="card">
-        <h3>Gestión de Reservas</h3>
-        <p>
-            ¡Adelante, nobles anfitriones! ¡Gestionad las llegadas y partidas de nuestros estimados viajeros, y aseguraos de que cada servicio adicional sea debidamente registrado y facturado!
-            ¡Que ningún huésped abandone este glorioso establecimiento sin recibir la atención que merece!
-        </p>
-    </a>
+        {% if perms.hoteles.view_hotel %}
+        <a href="{% url 'lista_hoteles' %}" class="card">
+            <h3>Control de hoteles</h3>
+            <p>
+                ¡Nobles encargados, prestad atención! ¡Supervisad las gloriosas suites, sus espacios para viajeros y el estado de nuestras instalaciones!
+                ¡Que ni una sola habitación caiga en el abandono mientras esta digna administración siga en pie!
+            </p>
+        </a>
+        {% endif %}
 
-</div>
+        {% if perms.hoteles.view_reserva %}
+        <a href="{% url 'lista_reservas' %}" class="card">
+            <h3>Gestión de Reservas</h3>
+            <p>
+                ¡Adelante, nobles anfitriones! ¡Gestionad las llegadas y partidas de nuestros estimados viajeros, y aseguraos de que cada servicio adicional sea debidamente registrado y facturado!
+                ¡Que ningún huésped abandone este glorioso establecimiento sin recibir la atención que merece!
+            </p>
+        </a>
+        {% endif %}
 
-{% elif user.is_authenticated %}
+        {% if user.is_superuser %}
+        <a href="{% url 'lista_grupos' %}" class="card">
+            <h3>Gestión de Grupos y Permisos</h3>
+            <p>
+                ¡Oh, noble administradora Sancho! ¡Reunid a vuestros
+                leales camaradas, organizad las filas de nuestras
+                gloriosas órdenes y otorgad a cada integrante
+                las facultades dignas de su noble misión!
+                ¡Que el orden y la justicia prevalezcan en LaManchaland!
+            </p>
+        </a>
+        {% endif %}
 
-<h2>Panel del Aventurero</h2>
+    </div>
 
-<div class="card-grid">
+{% else %}
 
-    <a href="{% url 'consulta_hoteles' %}" class="card">
-        <h3>Reservar habitación</h3>
-        <p>
-            ¡Adelante, noble aventurero! Explorad nuestros
-            magníficos hoteles y escoged vuestro aposento
-            para descansar tras vuestras gloriosas hazañas.
-        </p>
-    </a>
+    <h2>Panel del Aventurero</h2>
 
-    <a href="{% url 'lista_reservas' %}" class="card">
-        <h3>Mis reservas</h3>
-        <p>
-            ¡Contemplad el registro de vuestras estancias!
-            Consultad vuestras reservas y preparaos para
-            vuestra próxima aventura en LaManchaland.
-        </p>
-    </a>
+    <div class="card-grid">
 
-</div>
+        <a href="{% url 'consulta_hoteles' %}" class="card">
+            <h3>Reservar habitación</h3>
+            <p>
+                ¡Adelante, noble aventurero! Explorad nuestros
+                magníficos hoteles y escoged vuestro aposento
+                para descansar tras vuestras gloriosas hazañas.
+            </p>
+        </a>
+
+        <a href="{% url 'lista_reservas' %}" class="card">
+            <h3>Mis reservas</h3>
+            <p>
+                ¡Contemplad el registro de vuestras estancias!
+                Consultad vuestras reservas y preparaos para
+                vuestra próxima aventura en LaManchaland.
+            </p>
+        </a>
+
+    </div>
 
 {% endif %}
 
-{% endblock %}  
+{% endif %}
+
+{% endblock %}

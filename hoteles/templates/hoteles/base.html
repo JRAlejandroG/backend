@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}LaManchaland Hotel{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'hoteles/css/estilos.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'hoteles/css/estilos.css' %}?v=10">
 </head>
 <body>
 
@@ -27,16 +27,57 @@
     <nav>
 
         {% if user.is_superuser %}
-            <span>¡Adelante, noble administradora Sancho, {{ user.username }}!</span>
-    {% if request.resolver_match.url_name != 'home' %}
 
-        <a href="{% url 'lista_hoteles' %}">Gestionar hoteles</a>
-        <a href="{% url 'lista_huespedes' %}">Gestionar huéspedes</a>
-        <a href="{% url 'lista_reservas' %}">Gestionar reservas</a>
+            <span>
+                ¡Adelante, noble administradora Sancho, {{ user.username }}!
+            </span>
 
-{% endif %}
+        {% elif perms.hoteles.view_hotel or perms.hoteles.view_habitacion or perms.hoteles.view_huesped or perms.hoteles.view_reserva %}
+
+            <span>
+                ¡Salve, noble {{ user.username }}!
+                ¡Cumplid vuestra gloriosa misión en LaManchaland!
+            </span>
+
         {% else %}
-            <span>¡Bienvenido, Aventurero {{ user.username }}! ¡Que comience tu aventura!</span>
+
+            <span>
+                ¡Bienvenido, Aventurero {{ user.username }}!
+                ¡Que comience tu aventura!
+            </span>
+
+        {% endif %}
+
+        {% if request.resolver_match.url_name != 'home' %}
+
+            {% if perms.hoteles.view_hotel %}
+                <a href="{% url 'lista_hoteles' %}">
+                    {% if perms.hoteles.change_hotel %}
+                        Gestionar hoteles
+                    {% else %}
+                        Consultar hoteles
+                    {% endif %}
+                </a>
+            {% endif %}
+
+            {% if perms.hoteles.view_huesped %}
+                <a href="{% url 'lista_huespedes' %}">
+                    Gestionar huéspedes
+                </a>
+            {% endif %}
+
+            {% if perms.hoteles.view_reserva %}
+                <a href="{% url 'lista_reservas' %}">
+                    Gestionar reservas
+                </a>
+            {% endif %}
+
+            {% if user.is_superuser %}
+                <a href="{% url 'lista_grupos' %}">
+                    Gestionar grupos
+                </a>
+            {% endif %}
+
         {% endif %}
 
         <form method="post" action="{% url 'logout' %}">

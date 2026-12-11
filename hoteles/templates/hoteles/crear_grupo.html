@@ -1,0 +1,26 @@
+{% extends 'hoteles/base.html' %}
+
+{% block title %}Crear grupo | LaManchaland{% endblock %}
+
+{% block content %}
+
+<h2>Crear nuevo grupo</h2>
+
+<p>
+    ¡Noble administradora Sancho! Formad una nueva
+    orden y concededle sus correspondientes responsabilidades.
+</p>
+
+<form method="post" class="form-aventurero form-grupo">
+    {% csrf_token %}
+
+    {% include 'hoteles/campos_grupo.html' %}
+
+    <button type="submit">Crear grupo</button>
+
+    <a href="{% url 'lista_grupos' %}" class="btn-volver">
+        Cancelar
+    </a>
+</form>
+
+{% endblock %}
