@@ -1,0 +1,138 @@
+[
+{
+    "model": "hoteles.habitacion",
+    "pk": 1,
+    "fields": {
+        "hotel": 1,
+        "numero": "101",
+        "piso": 1,
+        "tipo": "IND",
+        "estado": "DIS",
+        "capacidad_personas": 1,
+        "precio_por_noche": "50000.00",
+        "disponible": true,
+        "detalles": "habiracion pequeña para 1 persona",
+        "created_at": "2026-10-09T17:59:54.370",
+        "updated_at": "2026-11-19T16:28:03.547"
+    }
+},
+{
+    "model": "hoteles.habitacion",
+    "pk": 3,
+    "fields": {
+        "hotel": 2,
+        "numero": "1",
+        "piso": 1,
+        "tipo": "IND",
+        "estado": "DIS",
+        "capacidad_personas": 2,
+        "precio_por_noche": "12221.74",
+        "disponible": true,
+        "detalles": "123",
+        "created_at": "2026-11-19T16:20:01.356",
+        "updated_at": "2026-11-19T16:20:01.356"
+    }
+},
+{
+    "model": "hoteles.habitacion",
+    "pk": 4,
+    "fields": {
+        "hotel": 1,
+        "numero": "303",
+        "piso": 3,
+        "tipo": "IND",
+        "estado": "DIS",
+        "capacidad_personas": 4,
+        "precio_por_noche": "12000.00",
+        "disponible": true,
+        "detalles": "habitacion para familia de hasta 4 personas",
+        "created_at": "2026-11-19T16:27:14.435",
+        "updated_at": "2026-11-19T16:27:57.230"
+    }
+},
+{
+    "model": "hoteles.habitacion",
+    "pk": 5,
+    "fields": {
+        "hotel": 1,
+        "numero": "202",
+        "piso": 2,
+        "tipo": "IND",
+        "estado": "DIS",
+        "capacidad_personas": 2,
+        "precio_por_noche": "12000.00",
+        "disponible": true,
+        "detalles": "",
+        "created_at": "2026-11-19T16:27:47.719",
+        "updated_at": "2026-11-19T16:27:53.027"
+    }
+},
+{
+    "model": "hoteles.habitacion",
+    "pk": 6,
+    "fields": {
+        "hotel": 1,
+        "numero": "102",
+        "piso": 1,
+        "tipo": "IND",
+        "estado": "DIS",
+        "capacidad_personas": 2,
+        "precio_por_noche": "12000.00",
+        "disponible": true,
+        "detalles": "",
+        "created_at": "2026-11-19T16:28:14.445",
+        "updated_at": "2026-11-19T16:28:14.445"
+    }
+},
+{
+    "model": "hoteles.habitacion",
+    "pk": 9,
+    "fields": {
+        "hotel": 3,
+        "numero": "101",
+        "piso": 1,
+        "tipo": "IND",
+        "estado": "DIS",
+        "capacidad_personas": 2,
+        "precio_por_noche": "50000.00",
+        "disponible": true,
+        "detalles": "",
+        "created_at": "2026-12-10T20:45:39.854",
+        "updated_at": "2026-12-10T20:45:39.854"
+    }
+},
+{
+    "model": "hoteles.habitacion",
+    "pk": 10,
+    "fields": {
+        "hotel": 4,
+        "numero": "101",
+        "piso": 1,
+        "tipo": "SUI",
+        "estado": "DIS",
+        "capacidad_personas": 2,
+        "precio_por_noche": "55000.00",
+        "disponible": true,
+        "detalles": "",
+        "created_at": "2026-12-10T20:46:11.226",
+        "updated_at": "2026-12-10T20:46:11.226"
+    }
+},
+{
+    "model": "hoteles.habitacion",
+    "pk": 11,
+    "fields": {
+        "hotel": 5,
+        "numero": "101",
+        "piso": 1,
+        "tipo": "IND",
+        "estado": "DIS",
+        "capacidad_personas": 2,
+        "precio_por_noche": "50000.00",
+        "disponible": true,
+        "detalles": "",
+        "created_at": "2026-12-10T20:46:22.962",
+        "updated_at": "2026-12-10T20:46:22.962"
+    }
+}
+]

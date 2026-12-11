@@ -1,0 +1,77 @@
+[
+{
+    "model": "hoteles.hotel",
+    "pk": 1,
+    "fields": {
+        "nombre": "la manchaland temuco",
+        "direccion": "Avenida almenaia",
+        "categoria_estrellas": 5,
+        "telefono": "+56911111111",
+        "email_contacto": "lamanchalandhoteles@lamancha.com",
+        "descripcion": "hotel principal",
+        "activo": false,
+        "created_at": "2026-10-09T17:58:37.553",
+        "updated_at": "2026-12-09T20:10:22.844"
+    }
+},
+{
+    "model": "hoteles.hotel",
+    "pk": 2,
+    "fields": {
+        "nombre": "la manchaland angol",
+        "direccion": "cardenal raul silva henriquez",
+        "categoria_estrellas": 5,
+        "telefono": "+56911111113",
+        "email_contacto": "lamanchalandhoteles@lamancha.com",
+        "descripcion": "lamanchaland hotel de angol",
+        "activo": true,
+        "created_at": "2026-11-12T15:40:26.009",
+        "updated_at": "2026-12-10T16:22:26.676"
+    }
+},
+{
+    "model": "hoteles.hotel",
+    "pk": 3,
+    "fields": {
+        "nombre": "la manchaland pastene",
+        "direccion": "calle real y existente",
+        "categoria_estrellas": 5,
+        "telefono": "+56911111114",
+        "email_contacto": "lamanchalandhoteles@lamancha.com",
+        "descripcion": "hotel de pastene papu",
+        "activo": true,
+        "created_at": "2026-11-12T15:42:29.404",
+        "updated_at": "2026-11-12T15:42:29.404"
+    }
+},
+{
+    "model": "hoteles.hotel",
+    "pk": 4,
+    "fields": {
+        "nombre": "la manchaland lumaco",
+        "direccion": "ottra calle q si existe w",
+        "categoria_estrellas": 1,
+        "telefono": "+56911111115",
+        "email_contacto": "lamanchaland_lumaco@lamancha.com",
+        "descripcion": "“My name... is Quixote, I, Don Quixote, Declare upon my Honor; This lance shall end that hollow, juvenile dream!”\r\n\r\n“My name is Sancho! And I, Sancho, declare upon my honor: this lance shall end that festering, slothful dream!”",
+        "activo": true,
+        "created_at": "2026-11-12T17:02:08.089",
+        "updated_at": "2026-12-10T16:22:31.685"
+    }
+},
+{
+    "model": "hoteles.hotel",
+    "pk": 5,
+    "fields": {
+        "nombre": "asd",
+        "direccion": "asd",
+        "categoria_estrellas": 5,
+        "telefono": "123",
+        "email_contacto": "lamanchalandhoteles@lamancha.com",
+        "descripcion": "asd",
+        "activo": true,
+        "created_at": "2026-11-27T18:16:55.279",
+        "updated_at": "2026-12-10T20:46:29.161"
+    }
+}
+]
