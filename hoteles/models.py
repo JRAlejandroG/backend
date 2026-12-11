@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 from datetime import date
 from django.conf import settings
 
+
 class Hotel(models.Model):
     nombre = models.CharField(max_length=100)
     direccion = models.CharField(max_length=200)

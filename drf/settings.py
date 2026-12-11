@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'drf_yasg',
+    'usuarios',
     'hoteles',
 ]
 
@@ -168,4 +169,6 @@ REST_FRAMEWORK = {
     'DATE_FORMAT': '%d-%m-%Y',
 
     'DATE_INPUT_FORMATS': ['%d-%m-%Y'],
+
 }
+AUTH_USER_MODEL = 'usuarios.Usuario'    

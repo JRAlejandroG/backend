@@ -217,3 +217,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 hoteleria/
+
+respaldo_datos.json
+respaldo_adaptado.jsongit add .
+git status
+/respaldo_datos.json
+/respaldo_adaptado.json
